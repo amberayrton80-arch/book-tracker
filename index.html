@@ -100,7 +100,6 @@
       animation: popIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(118, 112, 105, 0.25); border-radius: 99px; }
@@ -238,7 +237,7 @@
               </form>
             </div>
 
-            <!-- Pixel Otter Resting on Rock (Matches Close-Up Reference) -->
+            <!-- Pixel Otter Resting on Rock -->
             <div class="flex justify-center sm:justify-end items-end shrink-0 sm:-ml-4 sm:mb-0">
               <canvas id="canvas-rock-otter" class="pixel-art" width="216" height="128" style="width: 216px; height: 128px;"></canvas>
             </div>
@@ -363,7 +362,6 @@
                 <button type="button" data-ach-filter="negative" class="ach-filter-btn px-2.5 py-1 rounded-lg text-[#6e6861] cursor-pointer transition">Грустные 🌧</button>
               </div>
             </div>
-            <!-- Overall Achievements Progress Bar -->
             <div class="w-full h-2.5 bg-[#e2ddd6] rounded-full overflow-hidden mb-5">
               <div id="ach-overall-bar" class="h-full bg-gradient-to-r from-[#d6a95b] to-[#76917b] rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
@@ -788,7 +786,7 @@
     </div>
   </div>
 
-  <!-- MODAL: CUSTOM CONFIRMATION (No browser confirm()) -->
+  <!-- MODAL: CUSTOM CONFIRMATION -->
   <div id="confirm-modal" class="modal-backdrop fixed inset-0 z-[70] hidden items-center justify-center p-4">
     <div class="cozy-card-soft animate-pop w-full max-w-[380px] p-6 text-center">
       <h3 id="confirm-title" class="text-[18px] font-extrabold text-[#383430] mb-2">Подтверждение</h3>
@@ -805,40 +803,13 @@
     // 1. PIXEL ART PALETTE, SPRITES & COZY AQUATIC ANIMATIONS
     // =========================================================================
     const PAL = {
-      k: '#382a23', // Dark outline
-      d: '#634736', // Fur dark shadow
-      b: '#86644d', // Fur mid brown
-      m: '#a27e63', // Fur warm light
-      l: '#bd9a7d', // Fur highlight
-      c: '#e3cdb6', // Cream muzzle / belly
-      C: '#f2e3d2', // Bright cream
-      n: '#2d211b', // Nose / eye
-      w: '#ffffff', // Pure white sparkle
-      p: '#d99b96', // Soft rosy cheek
-      // Water & ripples
-      '1': '#7c96a8',
-      '2': '#9bb3c2',
-      '3': '#bfd0da',
-      '4': '#e6eef2',
-      // Rocks & clouds
-      r: '#46525b',
-      R: '#64737e',
-      s: '#8696a1',
-      S: '#a7b5bf',
-      T: '#ccd6dd',
-      // Fish / Pike
-      f: '#4c655c',
-      F: '#718d82',
-      a: '#9ab3a8',
-      e: '#c3d5cd',
-      // Reeds & Seaweed
-      g: '#637a6f',
-      G: '#879f93',
-      h: '#a4b9ae',
-      // Heart & Gold
-      H: '#8ca1b0',
-      y: '#e6be6c',
-      Y: '#f7dfa4'
+      k: '#382a23', d: '#634736', b: '#86644d', m: '#a27e63', l: '#bd9a7d',
+      c: '#e3cdb6', C: '#f2e3d2', n: '#2d211b', w: '#ffffff', p: '#d99b96',
+      '1': '#7c96a8', '2': '#9bb3c2', '3': '#bfd0da', '4': '#e6eef2',
+      r: '#46525b', R: '#64737e', s: '#8696a1', S: '#a7b5bf', T: '#ccd6dd',
+      f: '#4c655c', F: '#718d82', a: '#9ab3a8', e: '#c3d5cd',
+      g: '#637a6f', G: '#879f93', h: '#a4b9ae',
+      H: '#8ca1b0', y: '#e6be6c', Y: '#f7dfa4'
     };
 
     function drawPixelMap(ctx, map, ox, oy, px) {
@@ -853,7 +824,6 @@
       }
     }
 
-    // Sidebar floating otter (backstroke in pond)
     const SIDEBAR_OTTER_MAP = [
       '..........kkkkkk..........',
       '........kkmmllmmkk........',
@@ -879,7 +849,6 @@
       '.....3332222222222333.....'
     ];
 
-    // Resting smiling otter on round rock (matching close-up reference!)
     const ROCK_OTTER_MAP = [
       '............................................',
       '..........................HH.HH.............',
@@ -912,7 +881,6 @@
       '.332244221122224422221122442222112222442233...'
     ];
 
-    // Sidebar swimming/leaping fish (river pike)
     const SIDEBAR_FISH_MAP = [
       '..............kkkk........',
       '............kkffffkk......',
@@ -931,7 +899,6 @@
       'kkk..kkk..................'
     ];
 
-    // Mini fish in progress card
     const MINI_FISH_MAP = [
       '........kkkkk......',
       '......kkfFFffk.....',
@@ -944,7 +911,6 @@
       '........kkkkkkk....'
     ];
 
-    // Achievement icons (18x18)
     const ACH_OTTER_MAP = [
       '..................',
       '.....kkkkkk.......',
@@ -1069,7 +1035,6 @@
     function animatePixelScenes() {
       pixelAnimTick += 0.045;
 
-      // 1. Sidebar Floating Otter
       const c1 = document.getElementById('canvas-sidebar-otter');
       if (c1) {
         const ctx = c1.getContext('2d');
@@ -1078,7 +1043,6 @@
         drawSeaweed(ctx, 10, 96, 5, pixelAnimTick);
         drawSeaweed(ctx, 118, 96, 4, pixelAnimTick + 1.5);
         drawPixelMap(ctx, SIDEBAR_OTTER_MAP, 16, 12 + bob, 4);
-        // Occasional cute blink
         if (Math.sin(pixelAnimTick * 0.6) > 0.94) {
           ctx.fillStyle = PAL.c;
           ctx.fillRect(16 + 10 * 4, 12 + bob + 5 * 4, 4, 4);
@@ -1090,7 +1054,6 @@
         drawPearl(ctx, 22, 88, pixelAnimTick);
       }
 
-      // 2. Rock Otter (Top Card)
       const c2 = document.getElementById('canvas-rock-otter');
       if (c2) {
         const ctx = c2.getContext('2d');
@@ -1098,14 +1061,12 @@
         drawSeaweed(ctx, 16, 118, 6, pixelAnimTick * 0.8);
         drawSeaweed(ctx, 196, 118, 5, pixelAnimTick * 0.8 + 1.4);
         drawPixelMap(ctx, ROCK_OTTER_MAP, 14, 10, 4);
-        // Floating heart pulse
         drawTwinkleStar(ctx, 24, 24, pixelAnimTick + 0.6, true);
         drawTwinkleStar(ctx, 192, 22, pixelAnimTick + 2.2, true);
         drawPearl(ctx, 28, 114, pixelAnimTick + 0.9);
         drawPearl(ctx, 182, 116, pixelAnimTick + 2.5);
       }
 
-      // 3. Sidebar Fish
       const c3 = document.getElementById('canvas-sidebar-fish');
       if (c3) {
         const ctx = c3.getContext('2d');
@@ -1115,7 +1076,6 @@
         drawSeaweed(ctx, 28, 112, 5, pixelAnimTick + 1.1);
         drawSeaweed(ctx, 124, 112, 6, pixelAnimTick + 2.0);
         drawPixelMap(ctx, SIDEBAR_FISH_MAP, 24, 22 + jumpY, 4);
-        // Water ripple beneath
         ctx.fillStyle = '#9bb3c2';
         ctx.fillRect(36, 98, 76, 4);
         ctx.fillStyle = '#e6eef2';
@@ -1125,14 +1085,12 @@
         drawTwinkleStar(ctx, 116, 22, pixelAnimTick + 0.8, true);
       }
 
-      // 4. Mini Fish (Progress Card)
       const c4 = document.getElementById('canvas-mini-fish');
       if (c4) {
         const ctx = c4.getContext('2d');
         ctx.clearRect(0, 0, c4.width, c4.height);
         const swimX = Math.round(Math.sin(pixelAnimTick * 1.2) * 3);
         drawPixelMap(ctx, MINI_FISH_MAP, 10 + swimX, 6, 3);
-        // Bubbles
         const bY = (Math.floor(pixelAnimTick * 8) % 16);
         ctx.fillStyle = '#9bb3c2';
         ctx.fillRect(64, 24 - bY, 3, 3);
@@ -1253,7 +1211,6 @@
       }
     }
 
-    // Sad rain animation for negative achievements
     let sadRainAnimId = null;
     let sadDrops = [];
     let pendingAfterSadModal = null;
@@ -1594,7 +1551,6 @@
         }
       };
 
-      // Offer reflection ONLY on 10th, 20th, 30th... day with text
       const currentStats = getStats();
       const milestone = currentStats.totalDays;
       if (milestone > 0 && milestone % 10 === 0 && state.meta.lastReflectionMilestone !== milestone) {
@@ -1612,7 +1568,7 @@
     }
 
     // =========================================================================
-    // 4. STATE, STORAGE, CLOUD SYNC (GITHUB SECRET GIST) & STATISTICS
+    // 4. STATE, AUTO-RECOVERY STORAGE, CLOUD SYNC (GITHUB GIST) & STATISTICS
     // =========================================================================
     const STORAGE_KEY = 'chernovik_rastet_echo_waves_v1';
     const CLOUD_TOKEN_KEY = 'chernovik_gist_token';
@@ -1640,33 +1596,91 @@
       }
     };
 
+    function countStateItems(s) {
+      if (!s) return 0;
+      const eCount = Object.keys(s.entries || {}).length;
+      const rCount = Array.isArray(s.reflections) ? s.reflections.length : 0;
+      return eCount + rCount;
+    }
+
+    function normalizeState(parsed) {
+      return {
+        settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+        entries: parsed.entries || {},
+        reflections: Array.isArray(parsed.reflections) ? parsed.reflections : [],
+        meta: { ...DEFAULT_STATE.meta, ...(parsed.meta || {}) }
+      };
+    }
+
+    function loadState() {
+      let best = null;
+      let bestCount = -1;
+
+      try {
+        const primaryRaw = localStorage.getItem(STORAGE_KEY);
+        if (primaryRaw) {
+          const p = normalizeState(JSON.parse(primaryRaw));
+          best = p;
+          bestCount = countStateItems(p);
+        }
+
+        // Smart auto-recovery: if primary key is empty, scan all localStorage keys for previous version data
+        if (bestCount <= 0) {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k || k === STORAGE_KEY) continue;
+            const raw = localStorage.getItem(k);
+            if (!raw || raw[0] !== '{') continue;
+            try {
+              const obj = JSON.parse(raw);
+              if (obj && typeof obj === 'object' && obj.entries && typeof obj.entries === 'object') {
+                const candidate = normalizeState(obj);
+                const cnt = countStateItems(candidate);
+                if (cnt > bestCount) {
+                  best = candidate;
+                  bestCount = cnt;
+                }
+              }
+            } catch (_) {}
+          }
+          if (best && bestCount > 0) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(best));
+          }
+        }
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+
+      return best || structuredClone(DEFAULT_STATE);
+    }
+
+    function recoverSavedCloudToken() {
+      let token = localStorage.getItem(CLOUD_TOKEN_KEY);
+      if (token) return token;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k) continue;
+        const v = localStorage.getItem(k);
+        if (typeof v === 'string' && /^(ghp_|github_pat_)[A-Za-z0-9_]+$/.test(v.trim())) {
+          localStorage.setItem(CLOUD_TOKEN_KEY, v.trim());
+          return v.trim();
+        }
+      }
+      return null;
+    }
+
     let state = loadState();
     let activeTab = 'home';
     let achFilter = 'all';
     let quickMode = 'add';
     let viewYear = 2026;
-    let viewMonth = 11; // December 2026
+    let viewMonth = 11;
     let modalEditingDate = null;
     let toastTimer = null;
     let cloudSyncTimer = null;
     let isDemoActive = false;
     let preDemoBackup = null;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_STATE);
-        const parsed = JSON.parse(raw);
-        return {
-          settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
-          entries: parsed.entries || {},
-          reflections: Array.isArray(parsed.reflections) ? parsed.reflections : [],
-          meta: { ...DEFAULT_STATE.meta, ...(parsed.meta || {}) }
-        };
-      } catch (e) {
-        return structuredClone(DEFAULT_STATE);
-      }
-    }
+    let activeCloudFilename = CLOUD_FILENAME;
 
     function saveState(skipCloud = false) {
       if (isDemoActive) return;
@@ -1682,7 +1696,7 @@
       }
     }
 
-    // Cloud Sync via GitHub Secret Gist
+    // Cloud Sync via GitHub Secret Gist (with smart legacy filename recovery)
     function updateCloudUI(status, text) {
       const dot = document.getElementById('sync-dot');
       const label = document.getElementById('sync-status-label');
@@ -1718,55 +1732,103 @@
       }
     }
 
+    function pickTrackerFileFromGist(filesObj) {
+      if (!filesObj) return null;
+      if (filesObj[CLOUD_FILENAME]) return CLOUD_FILENAME;
+      const names = Object.keys(filesObj);
+      const matched = names.find(n => /\.json$/i.test(n) && /(chernovik|virochka|tracker|book|echo|waves|draft)/i.test(n));
+      if (matched) return matched;
+      return names.find(n => /\.json$/i.test(n)) || null;
+    }
+
     async function findExistingGist(token) {
-      const res = await fetch('https://api.github.com/gists?per_page=50', {
+      const res = await fetch('https://api.github.com/gists?per_page=60', {
         headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
       });
       if (!res.ok) throw new Error('Invalid token');
       const gists = await res.json();
-      const found = gists.find(g => g.files && g.files[CLOUD_FILENAME]);
-      return found ? found.id : null;
+
+      // 1. Exact filename match
+      for (const g of gists) {
+        if (g.files && g.files[CLOUD_FILENAME]) {
+          return { id: g.id, filename: CLOUD_FILENAME };
+        }
+      }
+      // 2. Legacy filename or description match
+      for (const g of gists) {
+        const fname = pickTrackerFileFromGist(g.files);
+        const desc = (g.description || '').toLowerCase();
+        if (fname && (/(chernovik|virochka|tracker|book|echo|waves|draft)/i.test(fname) || /(черновик|вирочка|книг|трекер|синхрониз)/i.test(desc))) {
+          return { id: g.id, filename: fname };
+        }
+      }
+      return null;
     }
 
     async function syncFromCloud(showToastOnDone = false) {
-      const token = localStorage.getItem(CLOUD_TOKEN_KEY);
+      const token = recoverSavedCloudToken();
       if (!token) { updateCloudUI('local'); return; }
       updateCloudUI('syncing');
       try {
         let gistId = localStorage.getItem(CLOUD_GIST_ID_KEY);
+        let foundInfo = null;
         if (!gistId) {
-          gistId = await findExistingGist(token);
-          if (gistId) localStorage.setItem(CLOUD_GIST_ID_KEY, gistId);
+          foundInfo = await findExistingGist(token);
+          if (foundInfo) {
+            gistId = foundInfo.id;
+            activeCloudFilename = foundInfo.filename;
+            localStorage.setItem(CLOUD_GIST_ID_KEY, gistId);
+          }
         }
         if (!gistId) {
-          await syncToCloud(showToastOnDone);
+          if (countStateItems(state) > 0) {
+            await syncToCloud(showToastOnDone);
+          } else {
+            updateCloudUI('connected');
+            if (showToastOnDone) showToast('Облако подключено ☁️', 'Как только ты сделаешь запись, она сохранится в облаке.', '☁️');
+          }
           return;
         }
+
         const res = await fetch(`https://api.github.com/gists/${gistId}`, {
           headers: { Authorization: `token ${token}`, Accept: 'application/vnd.github.v3+json' }
         });
         if (!res.ok) throw new Error('Fetch failed');
         const data = await res.json();
-        const fileObj = data.files && data.files[CLOUD_FILENAME];
+        const fname = pickTrackerFileFromGist(data.files);
+        if (fname) activeCloudFilename = fname;
+        const fileObj = fname ? data.files[fname] : null;
+
         if (fileObj && fileObj.content) {
-          const remote = JSON.parse(fileObj.content);
+          const remoteRaw = JSON.parse(fileObj.content);
+          const remote = normalizeState(remoteRaw);
           const remoteTs = remote?.meta?.updatedAt || 0;
           const localTs = state?.meta?.updatedAt || 0;
-          if (remoteTs > localTs) {
-            state = {
-              settings: { ...DEFAULT_STATE.settings, ...(remote.settings || {}) },
-              entries: remote.entries || {},
-              reflections: Array.isArray(remote.reflections) ? remote.reflections : [],
-              meta: { ...DEFAULT_STATE.meta, ...(remote.meta || {}) }
-            };
+          const remoteCount = countStateItems(remote);
+          const localCount = countStateItems(state);
+
+          // Always restore remote if local is empty and remote has data, OR remote is newer
+          if ((localCount === 0 && remoteCount > 0) || (remoteTs > localTs && remoteCount > 0)) {
+            state = remote;
+            // Sync unlockedIds with recalculated stats
+            const st = getStats();
+            const allAch = getAchievementsData(st);
+            const known = new Set(state.meta.unlockedIds || []);
+            allAch.forEach(a => { if (a.unlocked) known.add(a.id); });
+            state.meta.unlockedIds = Array.from(known);
             saveState(true);
             renderAll();
-          } else if (localTs > remoteTs) {
+            if (showToastOnDone) {
+              showToast('Записи восстановлены! ✨', `Загружено из облака: ${Object.keys(state.entries).length} дн. и ${state.reflections.length} впечатлений.`, '☁️');
+            }
+          } else if (localCount > 0 && (localTs > remoteTs || remoteCount === 0)) {
             await syncToCloud(false);
+            if (showToastOnDone) showToast('Облако обновлено ☁️', 'Твой прогресс синхронизирован!', '☁️');
+          } else if (showToastOnDone) {
+            showToast('Всё синхронизировано ☁️', 'Данные на устройстве и в облаке совпадают.', '☁️');
           }
         }
         updateCloudUI('connected');
-        if (showToastOnDone) showToast('Облако подключено ☁️', 'Прогресс синхронизирован с твоим GitHub!', '☁️');
       } catch (err) {
         updateCloudUI('error');
         if (showToastOnDone) showToast('Не удалось подключиться', 'Проверь, что токен начинается с ghp_ и имеет галочку gist.', '⚠️');
@@ -1774,19 +1836,24 @@
     }
 
     async function syncToCloud(showToastOnDone = false) {
-      const token = localStorage.getItem(CLOUD_TOKEN_KEY);
+      const token = recoverSavedCloudToken();
       if (!token || isDemoActive) return;
       updateCloudUI('syncing');
       try {
         let gistId = localStorage.getItem(CLOUD_GIST_ID_KEY);
         if (!gistId) {
-          gistId = await findExistingGist(token);
-          if (gistId) localStorage.setItem(CLOUD_GIST_ID_KEY, gistId);
+          const foundInfo = await findExistingGist(token);
+          if (foundInfo) {
+            gistId = foundInfo.id;
+            activeCloudFilename = foundInfo.filename;
+            localStorage.setItem(CLOUD_GIST_ID_KEY, gistId);
+          }
         }
+        const targetFilename = activeCloudFilename || CLOUD_FILENAME;
         const payload = {
           description: 'вирочка пишет книжку — приватная синхронизация прогресса',
           public: false,
-          files: { [CLOUD_FILENAME]: { content: JSON.stringify(state, null, 2) } }
+          files: { [targetFilename]: { content: JSON.stringify(state, null, 2) } }
         };
         const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
         const method = gistId ? 'PATCH' : 'POST';
@@ -1960,7 +2027,6 @@
         }
       }
 
-      // Current week (Monday - Sunday)
       const dayOfWeek = (todayDate.getDay() + 6) % 7;
       const monday = new Date(todayDate);
       monday.setDate(todayDate.getDate() - dayOfWeek);
@@ -1986,29 +2052,11 @@
       const maxChars = maxAL * 40000;
 
       return {
-        todayStr,
-        todayChars,
-        weekChars,
-        weekAvg,
-        weekDaysWithText,
-        totalChars,
-        totalAL,
-        totalDays,
-        bestStreak,
-        bestDayChars,
-        avgPace,
-        goalMetDays,
-        superGoalDays,
-        underGoalDays,
-        tinyDays,
-        zeroDays,
-        missedDays,
-        maxGapDays,
-        hasSuperGoal: superGoalDays > 0,
-        notedDays,
-        weekendDays,
-        minChars,
-        maxChars
+        todayStr, todayChars, weekChars, weekAvg, weekDaysWithText,
+        totalChars, totalAL, totalDays, bestStreak, bestDayChars, avgPace,
+        goalMetDays, superGoalDays, underGoalDays, tinyDays, zeroDays,
+        missedDays, maxGapDays, hasSuperGoal: superGoalDays > 0,
+        notedDays, weekendDays, minChars, maxChars
       };
     }
 
@@ -2163,7 +2211,6 @@
         { id: 'weekend_4',    cat: 'Уют',     icon: 'fish',  title: 'Выходные с выдрой',    desc: 'Писать в субботу или воскресенье 4 раза',         unlocked: stats.weekendDays >= 4,      cur: stats.weekendDays,  target: 4 },
         { id: 'backup_1',     cat: 'Уют',     icon: 'fish',  title: 'Сейф для жемчужин',    desc: 'Скачать резервную копию прогресса (JSON)',        unlocked: exportsCount >= 1,           cur: exportsCount,       target: 1 },
 
-        // 12 NEGATIVE / RAINY ACHIEVEMENTS
         { id: 'neg_under_1',  cat: 'Дождик',  icon: 'cloud', negative: true, title: 'Тихий прилив',         desc: `Написать меньше дневной цели (${fmtNum(dailyGoal)} зн.)`, unlocked: stats.underGoalDays >= 1,  cur: stats.underGoalDays, target: 1 },
         { id: 'neg_under_3',  cat: 'Дождик',  icon: 'cloud', negative: true, title: 'Три пасмурных дня',    desc: 'Не дотянуть до дневной цели 3 раза',                      unlocked: stats.underGoalDays >= 3,  cur: stats.underGoalDays, target: 3 },
         { id: 'neg_under_7',  cat: 'Дождик',  icon: 'cloud', negative: true, title: 'Неделя вполсилы',      desc: 'Написать меньше дневной цели 7 раз',                      unlocked: stats.underGoalDays >= 7,  cur: stats.underGoalDays, target: 7 },
@@ -2212,11 +2259,9 @@
       const stats = getStats();
       const { bookTitle, dailyGoal, minAL, maxAL, startDate, endDate } = state.settings;
 
-      // Book titles
       document.getElementById('sidebar-book-title').textContent = `«${bookTitle}»`;
       document.getElementById('hero-subtitle').textContent = `Ещё немного — и «${bookTitle}» станет ещё ближе к завершению.`;
 
-      // Progress Card
       document.getElementById('stat-week-chars').textContent = fmtNum(stats.weekChars);
       document.getElementById('stat-week-avg').textContent = fmtNum(stats.weekAvg);
       document.getElementById('stat-week-days').textContent = `${stats.weekDaysWithText} / 7`;
@@ -2237,7 +2282,6 @@
         statusEl.innerHTML = `<span class="text-[#767069]">Готова начать сегодняшнюю главу ✍️</span>`;
       }
 
-      // Countdown & Right Sidebar Goal
       const cd = getCountdown();
       document.getElementById('countdown-main').textContent = cd.main;
       document.getElementById('countdown-sub').textContent = cd.sub;
@@ -2249,18 +2293,12 @@
       document.getElementById('current-total-al').textContent = `(${stats.totalAL.toFixed(2)} а. л. · ${bookPct}% от ${minAL} а. л.)`;
       document.getElementById('overall-book-bar').style.width = `${bookPct}%`;
 
-      // Calendars
       renderCalendar('calendar-grid-home', 'cal-month-label');
       renderCalendar('calendar-grid-full', 'cal-month-label-full');
       renderRecentEntries();
-
-      // Achievements
       renderAchievements(stats);
-
-      // Reflections
       renderReflections();
 
-      // Stats Tab
       document.getElementById('st-total-chars').textContent = fmtNum(stats.totalChars);
       document.getElementById('st-total-al').textContent = `${stats.totalAL.toFixed(2)} а. л.`;
       document.getElementById('st-total-days').textContent = stats.totalDays;
@@ -2269,7 +2307,6 @@
       document.getElementById('st-avg-pace').textContent = `${fmtNum(stats.avgPace)} / дн.`;
       if (activeTab === 'stats') renderStatsChart();
 
-      // Settings Inputs
       document.getElementById('set-book-title').value = bookTitle;
       document.getElementById('set-daily-goal').value = dailyGoal;
       document.getElementById('set-min-al').value = minAL;
@@ -2378,7 +2415,6 @@
       document.getElementById('ach-summary-subtitle').textContent = `Открыто ${unlockedCount} из ${totalCount} — нажми на любое достижение, чтобы увидеть сравнение с книгами!`;
       document.getElementById('ach-overall-bar').style.width = `${Math.round((unlockedCount / totalCount) * 100)}%`;
 
-      // Right sidebar preview (3 clickable items)
       const sideContainer = document.getElementById('achievements-list');
       const preview = [
         ...unlockedList.slice(-2).reverse(),
@@ -2401,7 +2437,6 @@
         `;
       }).join('');
 
-      // Full grid
       const grid = document.getElementById('all-achievements-grid');
       const filtered = all.filter(a => {
         if (achFilter === 'unlocked') return a.unlocked;
@@ -2572,7 +2607,6 @@
       const chartW = canvas.width - padL - padR;
       const chartH = canvas.height - padT - padB;
 
-      // Dashed goal line
       const goalY = padT + chartH - (goal / maxVal) * chartH;
       ctx.save();
       ctx.setLineDash([5, 4]);
@@ -2590,7 +2624,6 @@
       days.forEach((d, idx) => {
         const h = (d.chars / maxVal) * chartH;
         const x = padL + idx * slotW + (slotW - barW) / 2;
-        const y = padT + chartH - h;
 
         ctx.fillStyle = d.chars >= goal ? '#76917b' : (d.chars > 0 ? '#d6a95b' : '#e5dfd7');
         const drawH = Math.max(3, h);
@@ -2622,7 +2655,7 @@
       toastTimer = setTimeout(() => {
         box.classList.add('hidden');
         box.classList.remove('flex');
-      }, 4200);
+      }, 4500);
     }
 
     let confirmCallback = null;
@@ -2700,14 +2733,12 @@
       }
     }
 
-    // Tab navigation
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
     document.getElementById('btn-open-all-ach').addEventListener('click', () => switchTab('achievements'));
     document.getElementById('btn-sync-pill').addEventListener('click', () => switchTab('settings'));
 
-    // Calendar month nav
     document.querySelectorAll('.cal-prev-btn').forEach(b => b.addEventListener('click', () => {
       viewMonth--;
       if (viewMonth < 0) { viewMonth = 11; viewYear--; }
@@ -2721,7 +2752,6 @@
       renderCalendar('calendar-grid-full', 'cal-month-label-full');
     }));
 
-    // Achievement filter buttons
     document.querySelectorAll('.ach-filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         achFilter = btn.dataset.achFilter;
@@ -2735,7 +2765,6 @@
       });
     });
 
-    // Quick entry mode toggle
     document.getElementById('quick-mode-add').addEventListener('click', () => {
       quickMode = 'add';
       document.getElementById('quick-mode-add').className = 'px-2.5 py-1 rounded-lg bg-white text-[#383430] shadow-sm cursor-pointer transition';
@@ -2747,7 +2776,6 @@
       document.getElementById('quick-mode-add').className = 'px-2.5 py-1 rounded-lg text-[#6e6861] cursor-pointer transition';
     });
 
-    // Quick entry submit
     document.getElementById('quick-entry-form').addEventListener('submit', e => {
       e.preventDefault();
       const inputChars = parseInt(document.getElementById('quick-chars-input').value, 10);
@@ -2766,7 +2794,6 @@
       triggerProgressFeedback(nextChars);
     });
 
-    // Day modal form
     document.getElementById('modal-day-form').addEventListener('submit', e => {
       e.preventDefault();
       if (!modalEditingDate) return;
@@ -2792,7 +2819,6 @@
       if (e.target.id === 'day-modal') closeDayModal();
     });
 
-    // Praise button
     document.getElementById('btn-praise-me').addEventListener('click', () => {
       state.meta.praiseClicks = (state.meta.praiseClicks || 0) + 1;
       saveState();
@@ -2818,7 +2844,6 @@
       renderAll();
     });
 
-    // Reflection modal
     document.getElementById('btn-banner-reflect').addEventListener('click', () => openReflectionModal(null));
     document.getElementById('btn-new-reflection').addEventListener('click', () => openReflectionModal(null));
     document.getElementById('ref-close-btn').addEventListener('click', closeReflectionModal);
@@ -2860,7 +2885,6 @@
       }
     });
 
-    // Settings form
     document.getElementById('settings-form').addEventListener('submit', e => {
       e.preventDefault();
       state.settings.bookTitle = document.getElementById('set-book-title').value.trim() || 'Эхо серебряных волн';
@@ -2874,7 +2898,6 @@
       showToast('Настройки сохранены ✓', 'Параметры книги обновлены.', '⚙️');
     });
 
-    // Cloud Sync Buttons
     document.getElementById('btn-cloud-connect').addEventListener('click', () => {
       const token = document.getElementById('gist-token-input').value.trim();
       if (!token) {
@@ -2882,13 +2905,15 @@
         return;
       }
       localStorage.setItem(CLOUD_TOKEN_KEY, token);
+      localStorage.removeItem(CLOUD_GIST_ID_KEY);
       syncFromCloud(true);
     });
     document.getElementById('btn-cloud-sync-now').addEventListener('click', () => {
-      if (!localStorage.getItem(CLOUD_TOKEN_KEY)) {
+      if (!recoverSavedCloudToken()) {
         showToast('Облако не подключено', 'Сначала вставь токен и нажми «Подключить».', '☁️');
         return;
       }
+      localStorage.removeItem(CLOUD_GIST_ID_KEY);
       syncFromCloud(true);
     });
     document.getElementById('btn-cloud-disconnect').addEventListener('click', () => {
@@ -2899,7 +2924,6 @@
       showToast('Облако отключено', 'Трекер перешёл в локальный режим.', '💻');
     });
 
-    // Export / Import JSON
     document.getElementById('btn-export-json').addEventListener('click', () => {
       state.meta.exportsCount = (state.meta.exportsCount || 0) + 1;
       saveState();
@@ -2922,12 +2946,7 @@
       reader.onload = ev => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          state = {
-            settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
-            entries: parsed.entries || {},
-            reflections: Array.isArray(parsed.reflections) ? parsed.reflections : [],
-            meta: { ...DEFAULT_STATE.meta, ...(parsed.meta || {}) }
-          };
+          state = normalizeState(parsed);
           saveState();
           renderAll();
           showToast('Прогресс восстановлен 📂', 'Все записи и достижения успешно загружены!', '✨');
@@ -2939,7 +2958,6 @@
       e.target.value = '';
     });
 
-    // Demo data toggle
     document.getElementById('btn-toggle-demo').addEventListener('click', () => {
       const btn = document.getElementById('btn-toggle-demo');
       if (!isDemoActive) {
@@ -2960,7 +2978,6 @@
       renderAll();
     });
 
-    // Clear all data
     document.getElementById('btn-clear-all').addEventListener('click', () => {
       openConfirmModal(
         'Очистить все записи?',
@@ -2974,7 +2991,6 @@
       );
     });
 
-    // Modal close handlers
     document.getElementById('toast-close').addEventListener('click', () => {
       document.getElementById('toast-box').classList.add('hidden');
     });
@@ -3009,7 +3025,6 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      // Open December 2026 by default (or current month if in tracking range)
       const now = new Date();
       if (now >= parseISO(state.settings.startDate) && now <= parseISO(state.settings.endDate)) {
         viewYear = now.getFullYear();
@@ -3020,7 +3035,7 @@
         viewMonth = st.getMonth();
       }
 
-      const savedToken = localStorage.getItem(CLOUD_TOKEN_KEY);
+      const savedToken = recoverSavedCloudToken();
       if (savedToken) {
         document.getElementById('gist-token-input').value = savedToken;
         syncFromCloud(false);
