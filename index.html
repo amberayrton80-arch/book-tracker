@@ -1,0 +1,3024 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>вирочка пишет книжку — Эхо серебряных волн</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-outer-1: #c7d1da;
+      --bg-outer-2: #dce3e9;
+      --window-bg: #d9e0e6;
+      --sidebar-bg: #e3e2df;
+      --card-bg: #f4efe9;
+      --card-bg-light: #f8f4ef;
+      --card-border: rgba(74, 65, 56, 0.08);
+      --text-main: #3e3a36;
+      --text-muted: #767069;
+      --sage: #76917b;
+      --sage-light: #a6baa9;
+      --sage-soft: #e3ebe4;
+      --gold: #d6a95b;
+      --gold-soft: #f5ebd4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at 15% 15%, #e4eaef 0%, #ccd5de 50%, #bec9d4 100%);
+      min-height: 100vh;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-cozy {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-brand-cozy {
+      font-family: 'Comfortaa', 'Nunito', sans-serif;
+    }
+
+    /* Cozy window shell */
+    .mac-window {
+      background: linear-gradient(145deg, #d7dfe6 0%, #cfd8e0 100%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 24px 60px rgba(45, 56, 68, 0.18),
+        0 4px 16px rgba(45, 56, 68, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .sidebar-panel {
+      background: linear-gradient(180deg, #e5e3df 0%, #dcdad6 65%, #d6dce0 100%);
+      border-right: 1px solid rgba(74, 65, 56, 0.07);
+    }
+
+    .cozy-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: 0 4px 18px rgba(62, 58, 54, 0.045);
+    }
+
+    .cozy-card-soft {
+      background: var(--card-bg-light);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      box-shadow: 0 6px 20px rgba(62, 58, 54, 0.07);
+    }
+
+    .nav-btn {
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(186, 198, 208, 0.35);
+    }
+
+    .nav-btn.active {
+      background: rgba(180, 195, 208, 0.52);
+      color: #2f353b;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .pixel-art {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      shape-rendering: crispEdges;
+    }
+
+    canvas.pixel-art {
+      display: block;
+    }
+
+    /* Subtle water ripple animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.8s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(118, 112, 105, 0.28);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(118, 112, 105, 0.45);
+    }
+
+    /* Calendar cell hover */
+    .cal-day {
+      transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .cal-day:hover {
+      background-color: rgba(118, 145, 123, 0.13);
+      transform: translateY(-1px);
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+      background: rgba(44, 50, 56, 0.36);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Gentle pop-in animation for praise/comfort modals */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Subtle pearl shimmer */
+    @keyframes pearlGlow {
+      0%, 100% { filter: drop-shadow(0 0 2px rgba(255, 250, 240, 0.6)); }
+      50% { filter: drop-shadow(0 0 6px rgba(232, 198, 130, 0.85)); }
+    }
+    .pearl-glow {
+      animation: pearlGlow 3.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4 md:p-6 flex items-center justify-center">
+
+  <!-- Main Application Window -->
+  <div class="mac-window w-full max-w-[1260px] rounded-[24px] overflow-hidden flex flex-col lg:flex-row min-h-[760px]">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-panel w-full lg:w-[238px] shrink-0 flex flex-col justify-between p-4 sm:p-5 relative overflow-hidden">
+      <div>
+        <!-- Pixel Otter Floating in Water (with stars, pearls & seaweed) -->
+        <div class="flex flex-col items-center text-center mb-4 pt-1">
+          <div class="mb-1 flex items-center justify-center relative">
+            <canvas id="canvas-otter-swim" class="pixel-art" width="160" height="126" style="width: 160px; height: 126px;"></canvas>
+          </div>
+          <h1 class="font-brand-cozy text-[20px] leading-[1.2] text-[#3a3632] font-bold tracking-tight lowercase">
+            вирочка<br />
+            пишет книжку <span class="text-[#76917b] text-[16px] align-middle">✦</span>
+          </h1>
+          <p id="sidebar-book-title" class="mt-1.5 text-[12px] font-semibold text-[#6b757d] tracking-wide px-2.5 py-0.5 rounded-full bg-white/50 border border-black/5">
+            Эхо серебряных волн
+          </p>
+          <!-- Cloud Sync Pill -->
+          <button
+            id="sidebar-sync-pill"
+            type="button"
+            class="mt-1.5 inline-flex items-center gap-1.5 text-[11px] font-bold text-[#6e6861] hover:text-[#383430] px-2.5 py-0.5 rounded-full bg-white/40 hover:bg-white/70 border border-black/5 transition cursor-pointer"
+            title="Настроить облачную синхронизацию"
+          >
+            <span id="sidebar-sync-dot" class="w-2 h-2 rounded-full bg-[#b5afa8]"></span>
+            <span id="sidebar-sync-label">Локально</span>
+          </button>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5" aria-label="Навигация">
+          <button data-tab="home" class="nav-btn active flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-[14px] text-[#47423d] text-left cursor-pointer">
+            <svg class="w-[18px] h-[18px] shrink-0 text-[#52606b]" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+            <span>Главная</span>
+          </button>
+          <button data-tab="calendar" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-[14px] text-[#47423d] text-left cursor-pointer">
+            <svg class="w-[18px] h-[18px] shrink-0 text-[#52606b]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Календарь</span>
+          </button>
+          <button data-tab="reflections" class="nav-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-[14px] text-[#47423d] text-left cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-[18px] h-[18px] shrink-0 text-[#76917b]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              <span>Впечатления</span>
+            </span>
+            <span id="nav-ref-count" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-white/60 text-[#52606b]">0</span>
+          </button>
+          <button data-tab="achievements" class="nav-btn flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-[14px] text-[#47423d] text-left cursor-pointer">
+            <span class="flex items-center gap-2.5">
+              <svg class="w-[18px] h-[18px] shrink-0 text-[#c9953c]" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <span>Достижения</span>
+            </span>
+            <span id="nav-ach-count" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-full bg-white/60 text-[#52606b]">0/60</span>
+          </button>
+          <button data-tab="stats" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-[14px] text-[#47423d] text-left cursor-pointer">
+            <svg class="w-[18px] h-[18px] shrink-0 text-[#52606b]" fill="currentColor" viewBox="0 0 20 20"><path d="M4 11h2.5v6H4v-6zm4.75-4h2.5v10h-2.5V7zM13.5 3H16v14h-2.5V3z"/></svg>
+            <span>Статистика</span>
+          </button>
+          <button data-tab="settings" class="nav-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-[14px] text-[#47423d] text-left cursor-pointer">
+            <svg class="w-[18px] h-[18px] shrink-0 text-[#52606b]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Настройки</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Decorative Fish, Seaweed, Pearls & Stars -->
+      <div class="hidden lg:flex flex-col items-center mt-4 -mb-2 select-none pointer-events-none">
+        <canvas id="canvas-pike-sidebar" class="pixel-art" width="180" height="150" style="width: 180px; height: 150px;"></canvas>
+      </div>
+    </aside>
+
+    <!-- CENTER + RIGHT CONTENT AREA -->
+    <div class="flex-1 flex flex-col lg:flex-row gap-4 p-4 sm:p-5 overflow-x-hidden">
+
+      <!-- CENTER COLUMN -->
+      <main class="flex-1 min-w-0 flex flex-col gap-4">
+
+        <!-- TAB: HOME -->
+        <section id="tab-home" class="tab-panel flex flex-col gap-4">
+          <!-- Banner with Daily Praise + Otter on Rock Scene -->
+          <div class="relative flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-2">
+            <div class="cozy-card px-5 py-4 flex-1 z-10 flex flex-col justify-between gap-2.5">
+              <div>
+                <h2 id="daily-praise-title" class="text-[20px] sm:text-[22px] font-bold text-[#3b3733] flex items-center gap-1.5">
+                  Ты делаешь это! <span class="text-[#d6a95b]">✨</span>
+                </h2>
+                <p id="daily-praise-text" class="text-[13.5px] text-[#66605a] mt-1 leading-relaxed">
+                  Ещё немного — и <span class="font-semibold text-[#47423d]" id="banner-book-name">«Эхо серебряных волн»</span> станет ещё ближе к завершению.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-banner-quick" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#76917b] hover:bg-[#66806b] active:scale-[0.98] text-white text-[13px] font-bold shadow-sm transition cursor-pointer">
+                  <span>+ Записать прогресс</span>
+                </button>
+                <button id="btn-praise-me" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f3e8d2] hover:bg-[#ebd9b7] active:scale-[0.98] text-[#7a5a24] text-[12.5px] font-bold transition cursor-pointer">
+                  <span>🫧 Похвали меня</span>
+                </button>
+                <button id="btn-banner-reflect" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/80 hover:bg-white border border-black/8 active:scale-[0.98] text-[#52606b] text-[12.5px] font-bold transition cursor-pointer">
+                  <span>💭 Мои чувства</span>
+                </button>
+              </div>
+            </div>
+            <div class="hidden sm:flex items-end justify-end shrink-0 -ml-3 -mb-1 select-none pointer-events-none z-0">
+              <canvas id="canvas-otter-rock" class="pixel-art" width="260" height="142" style="width: 260px; height: 142px;"></canvas>
+            </div>
+          </div>
+
+          <!-- Progress Card -->
+          <div class="cozy-card p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2">
+                <span class="text-[18px]" aria-hidden="true">🪶</span>
+                <h3 class="text-[18px] font-bold text-[#3b3733]">Твой прогресс</h3>
+              </div>
+              <div class="select-none pointer-events-none">
+                <canvas id="canvas-pike-mini" class="pixel-art" width="96" height="52" style="width: 96px; height: 52px;"></canvas>
+              </div>
+            </div>
+
+            <!-- 3-Column Weekly Metrics -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-0 sm:divide-x sm:divide-black/8 pb-2">
+              <div class="sm:pr-4">
+                <div id="stat-week-chars" class="text-[28px] sm:text-[32px] font-extrabold text-[#383430] leading-none tracking-tight">0</div>
+                <div class="text-[12.5px] text-[#767069] mt-1.5 leading-snug">знаков без пробелов<br class="hidden sm:inline" /> за эту неделю</div>
+              </div>
+              <div class="sm:px-5">
+                <div id="stat-week-avg" class="text-[28px] sm:text-[32px] font-extrabold text-[#383430] leading-none tracking-tight">0</div>
+                <div class="text-[12.5px] text-[#767069] mt-1.5 leading-snug">средний результат<br class="hidden sm:inline" /> в день</div>
+              </div>
+              <div class="sm:pl-5">
+                <div id="stat-week-days" class="text-[28px] sm:text-[32px] font-extrabold text-[#383430] leading-none tracking-tight">0 / 7</div>
+                <div class="text-[12.5px] text-[#767069] mt-1.5 leading-snug">дней с текстом<br class="hidden sm:inline" /> на этой неделе</div>
+              </div>
+            </div>
+
+            <!-- Today's Progress Bar -->
+            <div class="mt-4">
+              <div class="w-full h-3.5 bg-[#e2ddd6] rounded-full overflow-hidden p-0.5">
+                <div id="today-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#76917b] to-[#8ea993] transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 text-[13.5px]">
+                <span class="text-[#5c5650] font-semibold">
+                  Цель на день: <span id="label-daily-goal" class="text-[#383430]">4 500</span> знаков без пробелов
+                </span>
+                <span id="today-status-badge" class="inline-flex items-center gap-1.5 font-semibold text-[#66605a]">
+                  Сегодня: 0 знаков
+                </span>
+              </div>
+            </div>
+
+            <!-- Compact Quick-Entry Form -->
+            <form id="quick-entry-form" class="mt-4 pt-3.5 border-t border-black/5 flex flex-wrap items-center gap-2">
+              <div class="flex items-center bg-white/80 border border-black/10 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-[#76917b]/40 flex-1 min-w-[160px]">
+                <input
+                  id="quick-chars-input"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="Знаков без пробелов..."
+                  class="w-full px-3 py-2 text-[14px] bg-transparent outline-none text-[#383430] placeholder:text-[#9c958d]"
+                  required
+                />
+              </div>
+              <div class="flex rounded-xl bg-[#e9e3db] p-0.5 text-[12.5px] font-semibold">
+                <button type="button" id="mode-add" class="px-2.5 py-1.5 rounded-[10px] bg-white text-[#383430] shadow-sm transition">+ Добавить</button>
+                <button type="button" id="mode-replace" class="px-2.5 py-1.5 rounded-[10px] text-[#6e6861] transition">Заменить</button>
+              </div>
+              <input
+                id="quick-note-input"
+                type="text"
+                placeholder="Заметка (глава, сцена)..."
+                class="px-3 py-2 text-[13.5px] bg-white/75 border border-black/10 rounded-xl outline-none focus:ring-2 focus:ring-[#76917b]/40 text-[#383430] placeholder:text-[#9c958d] flex-1 min-w-[150px]"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2 rounded-xl bg-[#76917b] hover:bg-[#66806b] active:scale-[0.98] text-white font-bold text-[13.5px] shadow-sm transition cursor-pointer"
+              >
+                Записать
+              </button>
+            </form>
+          </div>
+
+          <!-- Mini Calendar Card -->
+          <div class="cozy-card p-5">
+            <div class="flex items-center justify-between mb-3.5">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-[#52606b]" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <h3 class="text-[18px] font-bold text-[#3b3733]">Календарь</h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="home-cal-prev" class="w-7 h-7 rounded-lg hover:bg-black/5 flex items-center justify-center text-[#5c5650] font-bold cursor-pointer" aria-label="Предыдущий месяц">‹</button>
+                <span id="home-cal-month-label" class="text-[14.5px] font-bold text-[#3b3733] min-w-[125px] text-center">Декабрь 2026</span>
+                <button id="home-cal-next" class="w-7 h-7 rounded-lg hover:bg-black/5 flex items-center justify-center text-[#5c5650] font-bold cursor-pointer" aria-label="Следующий месяц">›</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 text-center text-[12px] font-bold text-[#8a837b] mb-2">
+              <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+            </div>
+            <div id="home-cal-grid" class="grid grid-cols-7 gap-1.5"></div>
+            <p class="text-[11.5px] text-[#8a837b] mt-3 text-center">Нажми на любую дату, чтобы внести или изменить количество знаков и заметку</p>
+          </div>
+
+          <!-- Bottom Toast & Quote -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mt-auto pt-1">
+            <div id="bottom-toast" class="cozy-card-soft px-4 py-3 flex items-center gap-3 flex-1 max-w-[430px]">
+              <div class="w-9 h-9 rounded-full bg-[#f3e6c8] flex items-center justify-center shrink-0 text-[#c9953c] text-[18px]">★</div>
+              <div class="flex-1 min-w-0">
+                <div id="toast-title" class="text-[13.5px] font-bold text-[#3b3733]">Добро пожаловать в черновик!</div>
+                <div id="toast-desc" class="text-[12px] text-[#6d6760]">Внеси первые знаки за сегодня, чтобы запустить ритм.</div>
+              </div>
+              <button id="close-toast-btn" class="text-[#8a837b] hover:text-[#3b3733] px-1 text-[16px] cursor-pointer" aria-label="Скрыть уведомление">×</button>
+            </div>
+            <p class="font-serif-cozy italic text-[17px] text-[#5b646c] text-right pr-1">
+              Большие истории начинаются с маленьких шагов ♡
+            </p>
+          </div>
+        </section>
+
+        <!-- TAB: CALENDAR (EXTENDED) -->
+        <section id="tab-calendar" class="tab-panel hidden flex-col gap-4">
+          <div class="cozy-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="text-[20px] font-bold text-[#3b3733]">Календарь написания</h2>
+                <p class="text-[13px] text-[#767069]">Кликни на любой день для редактирования знаков без пробелов</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="ext-cal-prev" class="w-8 h-8 rounded-lg bg-white/70 hover:bg-white border border-black/5 flex items-center justify-center font-bold cursor-pointer">‹</button>
+                <span id="ext-cal-month-label" class="text-[15px] font-bold text-[#3b3733] min-w-[130px] text-center">Декабрь 2026</span>
+                <button id="ext-cal-next" class="w-8 h-8 rounded-lg bg-white/70 hover:bg-white border border-black/5 flex items-center justify-center font-bold cursor-pointer">›</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 text-center text-[12px] font-bold text-[#8a837b] mb-2">
+              <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+            </div>
+            <div id="ext-cal-grid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <div class="cozy-card p-5">
+            <h3 class="text-[16px] font-bold text-[#3b3733] mb-3">Последние записи</h3>
+            <div id="recent-entries-list" class="flex flex-col gap-2 max-h-[260px] overflow-y-auto pr-1"></div>
+          </div>
+        </section>
+
+        <!-- TAB: REFLECTIONS (FEELINGS JOURNAL) -->
+        <section id="tab-reflections" class="tab-panel hidden flex-col gap-4">
+          <div class="cozy-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-[20px] font-bold text-[#3b3733] flex items-center gap-2">
+                  <span>Дневник впечатлений</span>
+                  <span class="text-[#76917b]">💭</span>
+                </h2>
+                <p id="reflections-subtitle" class="text-[13px] text-[#767069] mt-0.5">
+                  Твои честные эмоции и мысли в процессе написания книги — с датой каждой записи.
+                </p>
+              </div>
+              <button id="btn-new-reflection" type="button" class="px-4 py-2 rounded-xl bg-[#76917b] hover:bg-[#66806b] text-white text-[13.5px] font-bold shadow-sm transition cursor-pointer">
+                + Записать впечатление
+              </button>
+            </div>
+            <div id="reflections-list" class="flex flex-col gap-3 max-h-[560px] overflow-y-auto pr-1"></div>
+          </div>
+        </section>
+
+        <!-- TAB: ACHIEVEMENTS (ALL 60 BADGES) -->
+        <section id="tab-achievements" class="tab-panel hidden flex-col gap-4">
+          <div class="cozy-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-[20px] font-bold text-[#3b3733] flex items-center gap-2">
+                  <span>Коллекция достижений</span>
+                  <span class="text-[#d6a95b]">✦</span>
+                </h2>
+                <p id="ach-summary-subtitle" class="text-[13px] text-[#767069] mt-0.5">Открыто 0 из 60 — каждая строка приближает новую награду!</p>
+              </div>
+              <div class="flex rounded-xl bg-[#e9e3db] p-1 text-[12.5px] font-bold">
+                <button type="button" data-ach-filter="all" class="ach-filter-btn px-3 py-1 rounded-lg bg-white text-[#383430] shadow-sm cursor-pointer transition">Все</button>
+                <button type="button" data-ach-filter="unlocked" class="ach-filter-btn px-3 py-1 rounded-lg text-[#6e6861] cursor-pointer transition">Открытые</button>
+                <button type="button" data-ach-filter="locked" class="ach-filter-btn px-3 py-1 rounded-lg text-[#6e6861] cursor-pointer transition">В процессе</button>
+              </div>
+            </div>
+            <!-- Overall Achievements Progress Bar -->
+            <div class="w-full h-2.5 bg-[#e2ddd6] rounded-full overflow-hidden mb-5">
+              <div id="ach-overall-bar" class="h-full bg-gradient-to-r from-[#d6a95b] to-[#76917b] rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div id="all-achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[540px] overflow-y-auto pr-1"></div>
+          </div>
+        </section>
+
+        <!-- TAB: STATS -->
+        <section id="tab-stats" class="tab-panel hidden flex-col gap-4">
+          <!-- Analytics Summary Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="cozy-card p-4">
+              <div class="text-[12px] text-[#767069] font-semibold">Лучшая серия</div>
+              <div id="stats-best-streak" class="text-[22px] font-extrabold text-[#383430] mt-1">0 дн.</div>
+            </div>
+            <div class="cozy-card p-4">
+              <div class="text-[12px] text-[#767069] font-semibold">Рекордный день</div>
+              <div id="stats-best-day" class="text-[22px] font-extrabold text-[#383430] mt-1">0</div>
+            </div>
+            <div class="cozy-card p-4">
+              <div class="text-[12px] text-[#767069] font-semibold">Средний темп</div>
+              <div id="stats-avg-pace" class="text-[22px] font-extrabold text-[#383430] mt-1">0 / дн</div>
+            </div>
+            <div class="cozy-card p-4">
+              <div class="text-[12px] text-[#767069] font-semibold">Дней с текстом</div>
+              <div id="stats-total-days" class="text-[22px] font-extrabold text-[#383430] mt-1">0</div>
+            </div>
+          </div>
+
+          <!-- Daily Bar Chart (Last 14 Days) -->
+          <div class="cozy-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-[16px] font-bold text-[#3b3733]">Знаки без пробелов по дням (последние 14 дней)</h3>
+              <span class="text-[12px] text-[#76917b] font-semibold">— — цель <span id="chart-goal-label">4 500</span></span>
+            </div>
+            <div id="daily-chart-container" class="w-full overflow-x-auto"></div>
+          </div>
+
+          <!-- Cumulative Progress Chart -->
+          <div class="cozy-card p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-[16px] font-bold text-[#3b3733]">Накопительный прогресс книги</h3>
+              <div id="forecast-text" class="text-[12.5px] text-[#66605a] font-semibold"></div>
+            </div>
+            <div id="cumulative-chart-container" class="w-full overflow-x-auto"></div>
+          </div>
+        </section>
+
+        <!-- TAB: SETTINGS -->
+        <section id="tab-settings" class="tab-panel hidden flex-col gap-4">
+          <div class="cozy-card p-5">
+            <h2 class="text-[20px] font-bold text-[#3b3733] mb-4">Настройки проекта</h2>
+            <form id="settings-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="sm:col-span-2">
+                <label class="block text-[13px] font-bold text-[#5c5650] mb-1">Название книги</label>
+                <input id="set-book-title" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-black/10 text-[14px] outline-none focus:ring-2 focus:ring-[#76917b]/40" />
+              </div>
+              <div>
+                <label class="block text-[13px] font-bold text-[#5c5650] mb-1">Дневная цель (знаков без пробелов)</label>
+                <input id="set-daily-goal" type="number" min="100" step="100" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-black/10 text-[14px] outline-none focus:ring-2 focus:ring-[#76917b]/40" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[13px] font-bold text-[#5c5650] mb-1">Мин. цель (а. л.)</label>
+                  <input id="set-min-al" type="number" min="1" step="1" class="w-full px-3 py-2.5 rounded-xl bg-white/80 border border-black/10 text-[14px] outline-none focus:ring-2 focus:ring-[#76917b]/40" />
+                </div>
+                <div>
+                  <label class="block text-[13px] font-bold text-[#5c5650] mb-1">Макс. цель (а. л.)</label>
+                  <input id="set-max-al" type="number" min="1" step="1" class="w-full px-3 py-2.5 rounded-xl bg-white/80 border border-black/10 text-[14px] outline-none focus:ring-2 focus:ring-[#76917b]/40" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[13px] font-bold text-[#5c5650] mb-1">Дата начала</label>
+                <input id="set-start-date" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-black/10 text-[14px] outline-none focus:ring-2 focus:ring-[#76917b]/40" />
+              </div>
+              <div>
+                <label class="block text-[13px] font-bold text-[#5c5650] mb-1">Дата финала</label>
+                <input id="set-end-date" type="date" class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-black/10 text-[14px] outline-none focus:ring-2 focus:ring-[#76917b]/40" />
+              </div>
+              <div class="sm:col-span-2 flex items-center gap-3 pt-1">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#76917b] hover:bg-[#66806b] text-white font-bold text-[14px] shadow-sm transition cursor-pointer">
+                  Сохранить настройки
+                </button>
+                <span id="settings-saved-msg" class="text-[13px] font-semibold text-[#76917b] opacity-0 transition-opacity">Сохранено ✓</span>
+              </div>
+            </form>
+          </div>
+
+          <!-- Private Cloud Sync via GitHub Secret Gist -->
+          <div class="cozy-card p-5 border-[#76917b]/25">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="text-[16px] font-bold text-[#3b3733] flex items-center gap-2">
+                <span>☁️ Облачная синхронизация между устройствами</span>
+              </h3>
+              <span id="sync-status-badge" class="text-[11.5px] font-extrabold px-2.5 py-0.5 rounded-full bg-black/5 text-[#6e6861]">
+                Не подключено
+              </span>
+            </div>
+            <p class="text-[13px] text-[#767069] mb-3.5 leading-relaxed">
+              Вставь сюда свой личный секретный ключ GitHub (с правом <code class="px-1.5 py-0.5 rounded bg-black/5 text-[#383430] font-bold">gist</code>). Трекер сам создаст приватную заметку на твоём аккаунте и будет автоматически переносить прогресс между Маком и телефоном. Ключ хранится только в твоём браузере.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2 mb-3">
+              <div class="relative flex-1">
+                <input
+                  id="sync-token-input"
+                  type="password"
+                  placeholder="Вставь ключ GitHub (начинается с ghp_...)"
+                  autocomplete="off"
+                  class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-white/85 border border-black/10 text-[13.5px] text-[#383430] outline-none focus:ring-2 focus:ring-[#76917b]/40"
+                />
+                <button id="btn-toggle-token" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[14px] text-[#767069] hover:text-[#383430] cursor-pointer" title="Показать/скрыть ключ">👁</button>
+              </div>
+              <button id="btn-sync-connect" type="button" class="px-4 py-2.5 rounded-xl bg-[#76917b] hover:bg-[#66806b] text-white text-[13.5px] font-bold shadow-sm transition cursor-pointer shrink-0">
+                Подключить и синхронизировать
+              </button>
+            </div>
+            <div id="sync-actions-connected" class="hidden flex-wrap items-center gap-2 pt-1">
+              <button id="btn-sync-now" type="button" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#faf7f3] border border-black/10 text-[13px] font-bold text-[#3b3733] cursor-pointer transition">
+                ↻ Синхронизировать сейчас
+              </button>
+              <button id="btn-sync-disconnect" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#f5e3e1] hover:bg-[#edd2cf] text-[#9b443d] text-[13px] font-bold cursor-pointer transition">
+                Отключить облако на этом устройстве
+              </button>
+            </div>
+            <p id="sync-message" class="text-[12.5px] font-semibold text-[#66605a] mt-2.5 hidden"></p>
+          </div>
+
+          <!-- Backup & Restore -->
+          <div class="cozy-card p-5">
+            <h3 class="text-[16px] font-bold text-[#3b3733] mb-1.5">Резервная копия и данные</h3>
+            <p class="text-[13px] text-[#767069] mb-4">Все записи хранятся локально в твоём браузере. Ты можешь сохранить копию в файл JSON, чтобы не потерять прогресс.</p>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="btn-export-json" type="button" class="px-4 py-2 rounded-xl bg-white hover:bg-[#faf7f3] border border-black/10 text-[13.5px] font-bold text-[#3b3733] cursor-pointer transition">
+                Скачать резервную копию (JSON)
+              </button>
+              <label class="px-4 py-2 rounded-xl bg-white hover:bg-[#faf7f3] border border-black/10 text-[13.5px] font-bold text-[#3b3733] cursor-pointer transition">
+                Загрузить из файла (JSON)
+                <input id="input-import-json" type="file" accept=".json" class="hidden" />
+              </label>
+              <button id="btn-demo-data" type="button" class="px-4 py-2 rounded-xl bg-[#e3ebe4] hover:bg-[#d3e0d5] text-[#48634d] text-[13.5px] font-bold cursor-pointer transition">
+                Показать демо-данные
+              </button>
+              <button id="btn-clear-data" type="button" class="px-4 py-2 rounded-xl bg-[#f5e3e1] hover:bg-[#edd2cf] text-[#9b443d] text-[13.5px] font-bold cursor-pointer transition ml-auto">
+                Очистить все данные
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="w-full lg:w-[276px] shrink-0 flex flex-col gap-4">
+        <!-- Countdown & Overall Goal Card -->
+        <div class="cozy-card p-5 flex flex-col gap-4">
+          <div>
+            <div class="flex items-center gap-2 text-[#52606b] text-[14px] font-bold mb-1.5">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <span>До финала</span>
+            </div>
+            <div id="countdown-primary" class="text-[28px] font-extrabold text-[#383430] leading-tight">6 месяцев</div>
+            <div id="countdown-secondary" class="text-[15px] font-semibold text-[#66605a] mt-0.5">и 0 дней</div>
+            <div id="period-label" class="text-[12.5px] font-semibold text-[#8a837b] mt-2 pt-2 border-t border-black/6">
+              28.12.2026 — 28.06.2027
+            </div>
+          </div>
+
+          <!-- Overall Book Goal -->
+          <div class="pt-3 border-t border-black/6">
+            <div class="flex items-center gap-1.5 text-[13.5px] font-bold text-[#52606b] mb-1">
+              <span>⚑</span>
+              <span>Общая цель:</span>
+            </div>
+            <div id="overall-goal-chars" class="text-[17px] font-extrabold text-[#383430] leading-snug">640 000 – 800 000 знаков</div>
+            <div id="overall-goal-al" class="text-[12.5px] text-[#767069] mt-0.5">(16–20 а. л. без пробелов)</div>
+
+            <!-- Overall Progress Bar with 16 AL marker -->
+            <div class="mt-3">
+              <div class="relative w-full h-2.5 bg-[#e2ddd6] rounded-full overflow-hidden">
+                <div id="overall-bar-max" class="h-full bg-gradient-to-r from-[#76917b] to-[#d6a95b] rounded-full transition-all duration-500" style="width: 0%"></div>
+                <div id="marker-min-al" class="absolute top-0 bottom-0 w-0.5 bg-[#383430]/40" style="left: 80%" title="Минимальная цель (16 а. л.)"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-bold text-[#767069] mt-1.5">
+                <span id="pct-min-al">0% от 16 а. л.</span>
+                <span id="pct-max-al">0% от 20 а. л.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Current Total -->
+          <div class="pt-3 border-t border-black/6">
+            <div class="flex items-center gap-1.5 text-[13.5px] font-bold text-[#52606b] mb-1">
+              <span class="text-[#c9953c]">☆</span>
+              <span>Текущий результат:</span>
+            </div>
+            <div id="total-chars-label" class="text-[18px] font-extrabold text-[#383430]">0 знаков</div>
+            <div id="total-al-label" class="text-[12.5px] font-semibold text-[#767069]">(0.00 а. л.)</div>
+          </div>
+        </div>
+
+        <!-- Achievements Card (Right Sidebar Preview) -->
+        <div class="cozy-card p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-1.5 mb-3.5">
+              <div class="flex items-center gap-1.5 text-[#3b3733] font-bold text-[15.5px]">
+                <span class="text-[#c9953c]">☆</span>
+                <span>Твои достижения</span>
+              </div>
+              <span id="sidebar-ach-badge" class="text-[12px] font-extrabold text-[#76917b] bg-[#e3ebe4] px-2 py-0.5 rounded-full">0 / 60</span>
+            </div>
+            <div id="achievements-list" class="flex flex-col gap-2.5"></div>
+          </div>
+          <button id="btn-open-all-ach" type="button" class="mt-3.5 w-full py-2 rounded-xl bg-white/75 hover:bg-white border border-black/8 text-[13px] font-bold text-[#47423d] transition cursor-pointer">
+            Смотреть все 60 достижений →
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- MODAL: ACHIEVEMENT UNLOCKED WITH FIREWORKS -->
+  <div id="fireworks-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4" style="background: rgba(29, 36, 44, 0.56); backdrop-filter: blur(4px);">
+    <canvas id="fireworks-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <div class="cozy-card-soft animate-pop relative z-10 w-full max-w-[460px] p-6 text-center border-2 border-[#d6a95b]/70 shadow-2xl">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#f9e7b8] to-[#e9c46a] flex items-center justify-center text-[34px] shadow-md mb-3">
+        🎆
+      </div>
+      <div class="inline-block px-3 py-0.5 rounded-full text-[11.5px] font-extrabold uppercase tracking-wider bg-[#f5ebd4] text-[#8a6523] mb-2">
+        Ура! Новое достижение!
+      </div>
+      <h3 id="fw-title" class="text-[22px] font-extrabold text-[#383430] leading-snug mb-2">
+        Ты открыла награду! ✨
+      </h3>
+      <div id="fw-badges-list" class="flex flex-col gap-2 my-3 text-left max-h-[200px] overflow-y-auto"></div>
+      <p id="fw-praise" class="text-[14px] text-[#5c5650] leading-relaxed mb-5">
+        Твоя книга становится всё живее, а ты — просто невероятная!
+      </p>
+      <button id="fw-close-btn" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#76917b] to-[#5e7c64] hover:opacity-95 text-white text-[14px] font-extrabold shadow-md transition cursor-pointer">
+        Забрать награду 🎉
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: REFLECTION / FEELINGS PROMPT -->
+  <div id="reflection-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="cozy-card-soft animate-pop w-full max-w-[460px] p-6">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#e3ebe4] text-[#4b6950] mb-1.5">
+            Минутка для себя 💭
+          </span>
+          <h3 id="ref-prompt-title" class="text-[18px] font-extrabold text-[#383430] leading-snug">
+            Как ты сейчас чувствуешь себя рядом со своей книгой?
+          </h3>
+        </div>
+        <button id="ref-close-btn" type="button" class="w-8 h-8 rounded-lg hover:bg-black/5 flex items-center justify-center text-[20px] text-[#767069] cursor-pointer shrink-0">×</button>
+      </div>
+      <form id="reflection-form" class="flex flex-col gap-3">
+        <div>
+          <div class="text-[12px] font-bold text-[#767069] mb-1.5">Настроение момента:</div>
+          <div id="ref-mood-picker" class="flex flex-wrap gap-1.5">
+            <button type="button" data-mood="Вдохновение ✨" class="ref-mood-btn px-2.5 py-1 rounded-full text-[12px] font-bold bg-[#76917b] text-white cursor-pointer transition">Вдохновение ✨</button>
+            <button type="button" data-mood="Уютно 🫧" class="ref-mood-btn px-2.5 py-1 rounded-full text-[12px] font-bold bg-white/80 text-[#5c5650] border border-black/10 cursor-pointer transition">Уютно 🫧</button>
+            <button type="button" data-mood="Восторг от сцены 🌊" class="ref-mood-btn px-2.5 py-1 rounded-full text-[12px] font-bold bg-white/80 text-[#5c5650] border border-black/10 cursor-pointer transition">Восторг 🌊</button>
+            <button type="button" data-mood="Устала, но иду 🌿" class="ref-mood-btn px-2.5 py-1 rounded-full text-[12px] font-bold bg-white/80 text-[#5c5650] border border-black/10 cursor-pointer transition">Устала, но иду 🌿</button>
+            <button type="button" data-mood="Сомневаюсь, но пишу 🐚" class="ref-mood-btn px-2.5 py-1 rounded-full text-[12px] font-bold bg-white/80 text-[#5c5650] border border-black/10 cursor-pointer transition">Сомневаюсь 🐚</button>
+          </div>
+        </div>
+        <textarea
+          id="ref-text-input"
+          rows="4"
+          placeholder="Напиши пару честных строк о своих эмоциях, героях или ощущениях на этом этапе..."
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-black/10 text-[13.5px] text-[#383430] outline-none focus:ring-2 focus:ring-[#76917b]/40 resize-none"
+          required
+        ></textarea>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button id="ref-new-prompt-btn" type="button" class="text-[12px] font-bold text-[#6b757d] hover:text-[#383430] cursor-pointer">
+            ↻ Другой вопрос
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="ref-skip-btn" type="button" class="px-3.5 py-2 rounded-xl bg-black/5 hover:bg-black/10 text-[#5c5650] text-[13px] font-bold cursor-pointer">Позже</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#76917b] hover:bg-[#66806b] text-white text-[13px] font-bold shadow-sm cursor-pointer">
+              Сохранить чувство ♡
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PRAISE / COMFORT MOTIVATION POPUP -->
+  <div id="motivation-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="motivation-card" class="cozy-card-soft animate-pop w-full max-w-[440px] p-6 text-center relative overflow-hidden">
+      <!-- Decorative floating pearls & sparkles -->
+      <div class="absolute top-3 left-4 text-[16px] opacity-70 pointer-events-none pearl-glow">✦</div>
+      <div class="absolute top-5 right-5 text-[14px] opacity-75 pointer-events-none pearl-glow">🫧</div>
+      <div class="absolute bottom-4 left-6 text-[13px] opacity-60 pointer-events-none">🐚</div>
+
+      <div id="mot-icon-wrap" class="w-16 h-16 mx-auto rounded-2xl bg-[#f5ebd4] flex items-center justify-center text-[32px] shadow-inner mb-3.5">
+        ✨
+      </div>
+      <div id="mot-tag" class="inline-block px-3 py-0.5 rounded-full text-[11.5px] font-extrabold uppercase tracking-wider bg-[#e3ebe4] text-[#4b6950] mb-2">
+        Похвала дня
+      </div>
+      <h3 id="mot-title" class="text-[21px] font-extrabold text-[#383430] leading-snug mb-2">
+        Ты просто невероятная!
+      </h3>
+      <p id="mot-message" class="text-[14px] text-[#5c5650] leading-relaxed mb-4">
+        Каждая написанная строчка делает «Эхо серебряных волн» живым.
+      </p>
+
+      <!-- Newly Unlocked Achievements Box (shown if any just unlocked) -->
+      <div id="mot-unlocked-box" class="hidden mb-4 p-3 rounded-xl bg-[#f5ebd4]/80 border border-[#d6a95b]/40 text-left">
+        <div class="text-[12px] font-extrabold text-[#8a6523] uppercase tracking-wide mb-1.5">🏆 Новые достижения открыты!</div>
+        <div id="mot-unlocked-list" class="flex flex-col gap-1 text-[13px] font-bold text-[#3b3733]"></div>
+      </div>
+
+      <div class="flex items-center justify-center gap-2.5">
+        <button id="mot-more-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#efe7dc] hover:bg-[#e5dacb] text-[#524d47] text-[13.5px] font-bold transition cursor-pointer">
+          Ещё похвалы ✨
+        </button>
+        <button id="mot-close-btn" type="button" class="px-6 py-2.5 rounded-xl bg-[#76917b] hover:bg-[#66806b] text-white text-[13.5px] font-bold shadow-sm transition cursor-pointer">
+          Спасибо, иду дальше ♡
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT DAY ENTRY -->
+  <div id="day-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="cozy-card-soft w-full max-w-[400px] p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="modal-date-title" class="text-[18px] font-bold text-[#3b3733]">29 декабря 2026</h3>
+        <button id="modal-close-btn" class="w-8 h-8 rounded-lg hover:bg-black/5 flex items-center justify-center text-[20px] text-[#767069] cursor-pointer">×</button>
+      </div>
+      <form id="modal-day-form" class="flex flex-col gap-3">
+        <div>
+          <label class="block text-[13px] font-bold text-[#5c5650] mb-1">Знаков без пробелов</label>
+          <input id="modal-chars-input" type="number" min="0" step="1" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-black/10 text-[15px] font-bold text-[#383430] outline-none focus:ring-2 focus:ring-[#76917b]/40" required />
+        </div>
+        <div>
+          <label class="block text-[13px] font-bold text-[#5c5650] mb-1">Заметка (необязательно)</label>
+          <textarea id="modal-note-input" rows="2" placeholder="Например: Глава 2, сцена у моря..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-black/10 text-[13.5px] text-[#383430] outline-none focus:ring-2 focus:ring-[#76917b]/40 resize-none"></textarea>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button id="modal-delete-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#f5e3e1] hover:bg-[#edd2cf] text-[#9b443d] text-[13px] font-bold cursor-pointer transition">
+            Удалить
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="modal-cancel-btn" type="button" class="px-4 py-2 rounded-xl bg-black/5 hover:bg-black/10 text-[#5c5650] text-[13.5px] font-bold cursor-pointer transition">
+              Отмена
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-[#76917b] hover:bg-[#66806b] text-white text-[13.5px] font-bold cursor-pointer transition">
+              Сохранить
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM CLEAR DATA -->
+  <div id="confirm-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="cozy-card-soft w-full max-w-[380px] p-5">
+      <h3 class="text-[18px] font-bold text-[#3b3733] mb-2">Очистить все данные?</h3>
+      <p class="text-[13.5px] text-[#66605a] mb-4">Все записи о написанных знаках и заметки будут удалены из браузера. Советуем сначала скачать резервную копию.</p>
+      <div class="flex justify-end gap-2">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-xl bg-black/5 hover:bg-black/10 text-[#5c5650] text-[13.5px] font-bold cursor-pointer">Отмена</button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2 rounded-xl bg-[#c95b53] hover:bg-[#b54c44] text-white text-[13.5px] font-bold cursor-pointer">Да, очистить</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PIXEL ART ENGINE: OTTERS, FISH, PEARLS, SEAWEED & STARS
+    // =========================================================================
+    const SPRITE_STORAGE_KEY = 'chernovik_rastet_custom_sprites_v1';
+    let customSprites = {};
+    let loadedSpriteImages = {};
+
+    function loadSavedSprites() {
+      try {
+        const raw = localStorage.getItem(SPRITE_STORAGE_KEY);
+        if (!raw) return;
+        customSprites = JSON.parse(raw) || {};
+        Object.keys(customSprites).forEach(k => {
+          const im = new Image();
+          im.onload = () => {
+            loadedSpriteImages[k] = im;
+            renderAchievements(getStats());
+          };
+          im.src = customSprites[k];
+        });
+      } catch (e) {
+        customSprites = {};
+      }
+    }
+
+    function drawTwinkleStar(ctx, x, y, phase, gold = false) {
+      const bright = phase % 2 === 0;
+      const col = gold ? (bright ? '#e8c068' : '#d5b36a') : (bright ? '#ffffff' : '#9eb8c9');
+      ctx.fillStyle = col;
+      ctx.fillRect(x, y, 2, 2);
+      if (bright) {
+        ctx.fillRect(x - 2, y, 2, 2);
+        ctx.fillRect(x + 2, y, 2, 2);
+        ctx.fillRect(x, y - 2, 2, 2);
+        ctx.fillRect(x, y + 2, 2, 2);
+      } else {
+        ctx.fillRect(x - 1, y, 1, 2);
+        ctx.fillRect(x + 2, y, 1, 2);
+      }
+    }
+
+    function drawPearl(ctx, x, y, frame) {
+      const glow = frame % 6 < 3;
+      ctx.fillStyle = '#9aaeb8';
+      ctx.fillRect(x + 1, y, 4, 1);
+      ctx.fillRect(x + 1, y + 5, 4, 1);
+      ctx.fillRect(x, y + 1, 1, 4);
+      ctx.fillRect(x + 5, y + 1, 1, 4);
+      ctx.fillStyle = glow ? '#faf6ef' : '#efe9df';
+      ctx.fillRect(x + 1, y + 1, 4, 4);
+      ctx.fillStyle = '#dfd2c0';
+      ctx.fillRect(x + 3, y + 3, 2, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x + 1, y + 1, 2, 2);
+    }
+
+    function drawSeaweed(ctx, baseX, baseY, height, frame, phaseShift = 0) {
+      const sway = Math.round(Math.sin((frame + phaseShift) * 0.45) * 2);
+      for (let i = 0; i < height; i += 2) {
+        const ratio = i / height;
+        const offsetX = Math.round(sway * ratio + Math.sin(i * 0.35 + phaseShift) * 1.3);
+        const y = baseY - i;
+        ctx.fillStyle = i % 4 === 0 ? '#68856d' : '#829e87';
+        ctx.fillRect(baseX + offsetX, y, 3, 2);
+        if (i > 4 && i % 6 === 0) {
+          ctx.fillStyle = '#9ab39e';
+          ctx.fillRect(baseX + offsetX + (i % 12 === 0 ? 3 : -2), y, 2, 2);
+        }
+      }
+    }
+
+    const PIXEL_PALETTE = {
+      'K': '#3b2c25',
+      'D': '#62483a',
+      'M': '#8a6853',
+      'L': '#a6826a',
+      'B': '#c4a38a',
+      'C': '#e8d7c3',
+      'W': '#f5eadc',
+      'P': '#dca096',
+      'N': '#2b201b',
+      '1': '#8fa4b2',
+      '2': '#a8bbc7',
+      '3': '#c4d3dc',
+      '4': '#eef4f7',
+      'r': '#464f57',
+      'R': '#707982',
+      's': '#949ba2',
+      'S': '#b9bec3',
+      'T': '#d2d5d8',
+      'g': '#6e818f',
+      'G': '#8b9eab',
+      'h': '#abbbc6',
+      'H': '#637684',
+      'e': '#8fa4b3',
+      'E': '#b0c2cf',
+      'k': '#2d3b37',
+      'f': '#4e695e',
+      'F': '#779486',
+      'a': '#a4bdb3',
+      'b': '#d7e3de',
+      'w': '#f3f8f6',
+      'y': '#cbb98d'
+    };
+
+    function drawPixelMap(ctx, map, offsetX, offsetY, px, overrides = null) {
+      for (let r = 0; r < map.length; r++) {
+        const row = map[r];
+        for (let c = 0; c < row.length; c++) {
+          const ch = row[c];
+          if (ch === '.' || ch === ' ') continue;
+          const color = (overrides && overrides[ch]) || PIXEL_PALETTE[ch];
+          if (!color) continue;
+          ctx.fillStyle = color;
+          ctx.fillRect(offsetX + c * px, offsetY + r * px, px, px);
+        }
+      }
+    }
+
+    const OTTER_SWIM_MAP = [
+      '............................................',
+      '............................................',
+      '...............KKKKKKKKKK...................',
+      '.............KKLLLLLLLLLLKK.................',
+      '............KLLMMMMMMMMMMLLK................',
+      '...........KLMMLMMMMMMMMMLMK................',
+      '.........KKKMMLLLLLLLLLLLLMMKKK.............',
+      '........KDMKMLBBBBBBBBBBBBMLKMDK............',
+      '........KDMKMBCWWWWWWWWWWCBMKMDK............',
+      '.........KKKMCWCCCCCCCCCCWCMKKK.............',
+      '..........KMCCWNCCCCCCCCWNCCMK..............',
+      '..........KMCCNNCCCCCCCCNNCCMK..............',
+      '..........KMCPCCCCCNNNCCCCCPMK..............',
+      '..........KMMCCCCWWDDDDWWCCMMK..............',
+      '..........KDMMCCCCCCCCCCCCMMDK..............',
+      '...........KDMMBBBBBBBBBBMMDK...............',
+      '..........KKDMMMLBBBBBBMLMMMDKK.............',
+      '.........KDDMMKKDLLLLLLDKKMMMDDK......KKK...',
+      '........KDDMMKDDKLLLLLLKDDKMMMDDK....KDDMK..',
+      '........KDMMMKDDKCCCCCCKDDKMMMMDK...KDDMMK..',
+      '........KDMMMLKKCCCCCCCCKKLMMMMDK..KDDMMMK..',
+      '........KDMMMMLLCCCCCCCCLLMMMMMDKKKDDMMMK...',
+      '......33KDDMMMMMLCCCCCCLMMMMMMMDDDDDMMMK33..',
+      '....33222KDDMMMMMMLLLLMMMMMMMMMMMMMMMDK2233.',
+      '..33224422KKDDDMMMMMMMMMMMMMMMMMMMMDKK224433',
+      '.32211222442KKKKDDDDDDDDDDDDDDDDKKKK24422123',
+      '.321112222222222KKKKKKKKKKKKKKKK222222221123',
+      '..32224442222111122222222222211112222444223.',
+      '...332222224444222222444422222244442222233..',
+      '.....33322222222222222222222222222222333....',
+      '........33332222244444444442222223333.......',
+      '............333333333333333333333...........',
+      '............................................',
+      '............................................'
+    ];
+
+    const OTTER_SWIM_BLINK_ROWS = {
+      10: '..........KMCCCCCCCCCCCCCCCCMK..............',
+      11: '..........KMCCKKCCCCCCCCKKCCMK..............'
+    };
+
+    const OTTER_ROCK_MAP = [
+      '............................................................................',
+      '.........................................................G.....g............',
+      '............................................HH..HH......gG....gG............',
+      '...........................................HEeHHeEH.....Gh....Gh............',
+      '...........................................HeeeeeeH....gG....gG.............',
+      '..............................KKKKKK........HeeeeH.....Gh....Gh.............',
+      '............................KKLLLLLLKK.......HeeH.....gG....gG..............',
+      '...........................KLLMMMMMMLLK.......HH....g.Gh....Gh...g..........',
+      '..........................KLMMLMMMMMLMMK...........gG.gG...gG...gG..........',
+      '.........................KKMLMLLLLLLMLMKK..........Gh.Gh...Gh...Gh..........',
+      '.........................KMMLBBBBBBBBMLMK..........gG.gG...gG..gG...........',
+      '..........................KMBCCCCCCCCBMMK..........Gh.Gh..gG...Gh...........',
+      '....................g.....KBCNNCCCNNCCMMK...........gG.gG.Gh..gG............',
+      '...................gG.....KCCCNNNCBCCCMLKK.........KKK.Gh.gG..Gh............',
+      '...................Gh.....KCCNCNCNCCCBMLMMKKKKKKKKKLLLKK..Gh.gG.............',
+      '..............g....gG......KCCCNNCCCBBMLMMMMMMMMMMMMMMLLK.gG.Gh.............',
+      '.............gG....Gh.......KCCWWWWCBMLMMMMMMMMMMMMMMMMMLKGh.gG.............',
+      '.............Gh...gG..g......KKBBBBMLMMMMMMMMMMMMMMMMMMMMLK..Gh.............',
+      '.............gG...Gh.gG....KKKKKMMMLMMMMMMMMMMMMMMMMMMMMMMLK.gG.............',
+      '.............Gh...gG.Gh...KLLMMKKKMMMMMMLMMMMMMMMMMMDMMMMMMLK.h.............',
+      '..............gG..Gh.gG..KLMDDDMMKKLMMMMMMMLMMMMMMMDDMMMMMMMLK..............',
+      '..............Gh..gG.Gh..KKDDDDDDKLLMMMMMMMMMMMMMMDDMMMMMMMMMLK.............',
+      '..............gG..Gh.gG.rrrKKKKKKKMMLLMMMMMMMMMMMDDKMMMMMMMMMMLK............',
+      '...............Gh.gG.rrSSTTSSSSrrKKKMMMMMMMMMMMMMDKMMMMMMMDMMMMLK...........',
+      '...............gG.rrSSTTTTTTSSSSssrrKKDDMMMMMMMMMDKMMMMMMDDMMMMLK...........',
+      '...............GhrSSTTTTTTTSSSSssssrrKKKDDDDMMMMDDKMMMMMDDMMMMMLK.rr........',
+      '...............rrSSTTTTTTTSSSSssssssrrKKDDDDDDDDDDKKDDDDDMMMMMMLKrSSrr......',
+      '..............rRSSTTTTTTTSSSSssssssssrKKDDDDDDDDDDDDDDDDMMMMMMMLKrssSSr.....',
+      '............rrRRSSTTTTTTSSSSsssssssssrrKKDDDDDDDDDDDDDDDMMMMMMMDKrssssSr....',
+      '..........rrSSrrRSTTTTTSSSSssssssssssrrKKDDDDKKKKKKKKDDDDMMMMMMDKrsssssSr...',
+      '........rrSSssSrRSTTTTSSSSsssssssssssrrKDDKKKMMMMMMMMDDDDDDDDDDKrrssssssRr..',
+      '.......rSSssssSrRSTTTSSSSsssssssssssssrKKKMMMMMMMMMMMMMMMMDDKKKKRrrsssssRRr.',
+      '......rRssssssRrRSTTSSSSssssssssssssssrrKDDDDDDDDDDDDDDDDKKKKRRRRRrrssssRRRr',
+      '......rRRRRRRRRrRRTSSSSsssssssssssssssrrKKKKKKKKKKKKKKKKKRRRRRRRRRRrrsssRRRr',
+      '.....rrRRRRRRRRrRRSSSSssssssssssssssssrrrrrrrrrrrrrrrrRRRRRRRRRRRRRRrrrrRRRr',
+      '..rrSSrrRRRRRRrRRRSSSsssssssssssssssssrrrrrrrrrrrrrrrrRRRRRRRRRRRRRRRRRRRRRr',
+      '.rSSssSrRRRRRRrRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRr',
+      '22rrrrrr33443322rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr22',
+      '1122224444222211222222444422222211112222444422222211112222444422221111222211',
+      '.22112222222222222222222222222222222222222222222222222222222222222222221122.',
+      '..332222444422222222224444442222222222444444222222222244444422222222442233..',
+      '....33332222222222222222222222222222222222222222222222222222222222223333....'
+    ];
+
+    const FISH_LEAP_MAP = [
+      '..........................................',
+      '..........................................',
+      '.........................kkkk.............',
+      '.......................kkffffkk...........',
+      '......................kffFFFFffk..........',
+      '.....................kfFFaaaaFFfk.........',
+      '....................kfFaawkaaFaFk.........',
+      '...................kfFFaakkaaaFFfk........',
+      '..................kfFFaaaaaaaaaFFfk.......',
+      '...............kkkkfFFaaFFaaFFaaFfk.......',
+      '..............kyFFkfFFaFFaaaaFFaFfk.......',
+      '.............kkyFFkfFFaaaaaaaaaaFfk.......',
+      '..............kkfFkfFFaabbbaaaFFfk........',
+      '...............kfFkFFaaabbbbbaaFfk........',
+      '...............kfFkFFaabbbbbbbaFfk........',
+      '..............kfFFkFaabbbwbbbbaFfk........',
+      '.............kfFFFaabbbwwwbbbbaFk.........',
+      '............kfFFFaabbbbbbbbbbaFfk.........',
+      '...........kfFFFaabbbbbbbbbaaaFk..........',
+      '..........kfFFaaabbbbbbbbaaaFFk...........',
+      '.........kfFFaaabbbbbbbaaaFFfk............',
+      '........kfFFaaabbbbbbaaaFFfkk.............',
+      '........kfFaaabbbbbaaaFFfkk...............',
+      '.......kfFaaabbbbaaaFFfkk.................',
+      '.......kfFaabbbaaaFFfkk...................',
+      '......kkfFaabbaaaFfkk.....................',
+      '.....kyFkFaaabaaFfk.......................',
+      '....kyFFkFaaaaFFfk....44..................',
+      '....kFFkkFFaaFFfk....44...................',
+      '....kkk..kkFFfkk.........4................',
+      '...........kkkk.......334433..............',
+      '.........33222233333322222222333..........',
+      '.......3322444422221111222244442233.......',
+      '......322112222222222222222222211223......',
+      '.......3322222244444422224444222233.......',
+      '.........333333222222222222333333.........'
+    ];
+
+    const FISH_MINI_MAP = [
+      '..........kkkkkk............',
+      '........kkffffffkk..........',
+      '......kkffFFFFFFffkk......kk',
+      '....kkfFFaaaaaaaaFFfkk...kFk',
+      '...kfFFaawwaaaaFFaaFFfk.kFFk',
+      '..kfFFaawkkaaaFFaaaaFFfkFFak',
+      '..kfFFaakkaaaaaaaaaaaFFFFaak',
+      '.kFFaaaabbbbbbbbaaaaaaFFFaak',
+      '..kFaaabbbbbbbbbbaaaaFFFFaak',
+      '..kkFaabbbwbbbbbbbaaaFFfkFFk',
+      '....kkFabbbbbbbbbaaFFfk..kFk',
+      '......kkFFaaaaaaaFFfkk....kk',
+      '........kkkFFFFFFkkk........',
+      '..........kyyFFyyk..........',
+      '...........kkkkkk...........'
+    ];
+
+    const ACH_OTTER_MAP = [
+      '..................',
+      '.....KKKKKKKK.....',
+      '....KLLMMMMLLK....',
+      '...KKMLLLLLLMKK...',
+      '..KDKMBWWWWBMKDK..',
+      '..KDKMCCCCCCMKDK..',
+      '...KKCNCCCCNCKK...',
+      '....KMPCNNCPMK....',
+      '....KMCCDDCCMK....',
+      '...KDMLBBBBMLDK...',
+      '...KDMMCCCCMMDK...',
+      '..3KDDMMMMMMDDK3..',
+      '.322KKKKKKKKKK223.',
+      '.3211224444221123.',
+      '..32224444442223..',
+      '...333222222333...',
+      '..................',
+      '..................'
+    ];
+
+    const ACH_FISH_MAP = [
+      '..................',
+      '..........kkk.....',
+      '........kkfffk....',
+      '.......kfFFaFfk...',
+      '......kfFawkaFk...',
+      '.....kfFFakkaFk...',
+      '....kfFFaaaFFfk...',
+      '...kfFFaabbaFk....',
+      '..kfFFaabbbFk.....',
+      '..kfFaabbbFk......',
+      '.kfFaabbaFk.......',
+      '.kfFaabaFk........',
+      'kFFkaaFFk.........',
+      'kkk..kkk..........',
+      '..3322442233......',
+      '.322112211223.....',
+      '..3332222333......',
+      '..................'
+    ];
+
+    function drawFallbackScene(ctx, type, frame) {
+      ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      const bob = frame % 8 < 4 ? 0 : 2;
+      if (type === 'swim') {
+        const isBlink = frame % 18 === 17;
+        const mapToDraw = isBlink
+          ? OTTER_SWIM_MAP.map((row, idx) => OTTER_SWIM_BLINK_ROWS[idx] || row)
+          : OTTER_SWIM_MAP;
+        drawPixelMap(ctx, mapToDraw, 14, 10 + bob, 3);
+      } else if (type === 'rock') {
+        drawPixelMap(ctx, OTTER_ROCK_MAP, 16, 12, 3);
+      } else if (type === 'sidebarFish') {
+        drawPixelMap(ctx, FISH_LEAP_MAP, 27, 22 + bob, 3);
+      } else if (type === 'miniFish') {
+        drawPixelMap(ctx, FISH_MINI_MAP, 6, 4 + (frame % 6 < 3 ? 0 : 1), 3);
+      }
+    }
+
+    function renderAnimatedScenes(frame) {
+      const cSwim = document.getElementById('canvas-otter-swim');
+      if (cSwim) {
+        const ctx = cSwim.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, cSwim.width, cSwim.height);
+        const bob = frame % 8 < 4 ? 0 : 2;
+        if (loadedSpriteImages.swim) {
+          ctx.drawImage(loadedSpriteImages.swim, 0, bob, cSwim.width, cSwim.height - 4);
+        } else {
+          drawFallbackScene(ctx, 'swim', frame);
+        }
+        drawSeaweed(ctx, 10, 120, 22, frame, 0);
+        drawSeaweed(ctx, 146, 120, 20, frame, 3);
+        drawPearl(ctx, 20, 106, frame);
+        drawPearl(ctx, 134, 104, frame + 3);
+        drawTwinkleStar(ctx, 16, 22, frame, true);
+        drawTwinkleStar(ctx, 138, 18, frame + 1, false);
+        drawTwinkleStar(ctx, 144, 44, frame, true);
+        drawTwinkleStar(ctx, 12, 54, frame + 1, false);
+      }
+
+      const cRock = document.getElementById('canvas-otter-rock');
+      if (cRock) {
+        const ctx = cRock.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, cRock.width, cRock.height);
+        if (loadedSpriteImages.rock) {
+          ctx.drawImage(loadedSpriteImages.rock, 0, 0, cRock.width, cRock.height);
+        } else {
+          drawFallbackScene(ctx, 'rock', frame);
+        }
+        drawSeaweed(ctx, 14, 136, 28, frame, 1);
+        drawSeaweed(ctx, 24, 138, 20, frame, 4);
+        drawSeaweed(ctx, 242, 136, 30, frame, 2);
+        drawPearl(ctx, 42, 126, frame);
+        drawPearl(ctx, 54, 130, frame + 2);
+        drawPearl(ctx, 218, 128, frame + 4);
+        drawTwinkleStar(ctx, 36, 24, frame, true);
+        drawTwinkleStar(ctx, 74, 16, frame + 1, false);
+        drawTwinkleStar(ctx, 226, 22, frame, true);
+      }
+
+      const cSide = document.getElementById('canvas-pike-sidebar');
+      if (cSide) {
+        const ctx = cSide.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, cSide.width, cSide.height);
+        const bob = frame % 8 < 4 ? 0 : 2;
+        if (loadedSpriteImages.sidebarFish) {
+          ctx.drawImage(loadedSpriteImages.sidebarFish, 0, bob, cSide.width, cSide.height - 4);
+        } else {
+          drawFallbackScene(ctx, 'sidebarFish', frame);
+        }
+        drawSeaweed(ctx, 12, 144, 42, frame, 0);
+        drawSeaweed(ctx, 22, 146, 30, frame, 2);
+        drawSeaweed(ctx, 154, 144, 38, frame, 3);
+        drawSeaweed(ctx, 164, 146, 26, frame, 5);
+        drawPearl(ctx, 34, 134, frame);
+        drawPearl(ctx, 136, 136, frame + 2);
+        drawPearl(ctx, 88, 138, frame + 4);
+        drawTwinkleStar(ctx, 28, 22, frame, true);
+        drawTwinkleStar(ctx, 144, 28, frame + 1, false);
+        drawTwinkleStar(ctx, 152, 62, frame, true);
+      }
+
+      const cMini = document.getElementById('canvas-pike-mini');
+      if (cMini) {
+        const ctx = cMini.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, cMini.width, cMini.height);
+        const bob = frame % 6 < 3 ? 0 : 1;
+        if (loadedSpriteImages.miniFish) {
+          ctx.drawImage(loadedSpriteImages.miniFish, 0, bob, cMini.width, cMini.height - 2);
+        } else {
+          drawFallbackScene(ctx, 'miniFish', frame);
+        }
+        drawPearl(ctx, 6, 34, frame);
+        drawTwinkleStar(ctx, 82, 10, frame, true);
+        drawTwinkleStar(ctx, 12, 10, frame + 1, false);
+      }
+    }
+
+    function drawAchievementIcon(canvas, iconKey) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (iconKey === 'otter' && loadedSpriteImages.achOtter) {
+        ctx.drawImage(loadedSpriteImages.achOtter, 0, 0, canvas.width, canvas.height);
+        drawTwinkleStar(ctx, 34, 6, 0, true);
+        return;
+      }
+      if (iconKey === 'fish' && loadedSpriteImages.achFish1) {
+        ctx.drawImage(loadedSpriteImages.achFish1, 0, 0, canvas.width, canvas.height);
+        drawPearl(ctx, 6, 32, 0);
+        return;
+      }
+      if (iconKey === 'fish2' && loadedSpriteImages.achFish2) {
+        ctx.drawImage(loadedSpriteImages.achFish2, 0, 0, canvas.width, canvas.height);
+        drawTwinkleStar(ctx, 34, 8, 0, true);
+        return;
+      }
+
+      if (iconKey === 'otter') {
+        drawPixelMap(ctx, ACH_OTTER_MAP, 3, 3, 2);
+      } else {
+        drawPixelMap(ctx, ACH_FISH_MAP, 3, 3, 2);
+      }
+      drawPearl(ctx, 32, 30, 0);
+      drawTwinkleStar(ctx, 6, 6, 0, true);
+    }
+
+    let animFrame = 0;
+    let lastAnimTime = 0;
+    function startPixelAnimation() {
+      function tick(ts) {
+        if (ts - lastAnimTime > 320) {
+          lastAnimTime = ts;
+          renderAnimatedScenes(animFrame);
+          animFrame++;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // 2. DAILY PRAISE, 100+ COMPLIMENTS, REFLECTION PROMPTS & FIREWORKS
+    // =========================================================================
+    const DAILY_BANNERS = [
+      { title: 'Ты делаешь это! ✨', text: 'Ещё немного — и «{book}» станет ещё ближе к завершению. Горжусь твоим упорством!' },
+      { title: 'Твой талант сияет 🫧', text: 'Каждая глава «{book}» — как жемчужина, которую можешь создать только ты.' },
+      { title: 'Какой прекрасный день для строк ✦', text: 'Даже пара абзацев сегодня — это уже живое дыхание твоей истории.' },
+      { title: 'Ты настоящая писательница 🪶', text: 'Мир «{book}» ждёт именно твоего голоса. У тебя всё получается чудесно!' },
+      { title: 'Волна вдохновения с тобой 🌊', text: 'Не торопись и не сомневайся в себе — ты уже прошла важный путь.' }
+    ];
+
+    const REFLECTION_PROMPTS = [
+      'Что ты сейчас чувствуешь, когда думаешь о «{book}»?',
+      'Какая сцена или фраза за последнее время понравилась тебе больше всего?',
+      'Кто из твоих героев сегодня ближе всего тебе по настроению и почему?',
+      'Если бы ты могла сказать себе-автору одно тёплое слово прямо сейчас — что бы это было?',
+      'Что даётся легко на этом этапе, а что хочется мягко отпустить?',
+      'Какую атмосферу или цвет ты ощущаешь в текущих главах?',
+      'Чем ты гордишься в своём черновике прямо сегодня?',
+      'Какой момент в книге ты с самым большим нетерпением ждёшь написать?',
+      'Как изменилось твоё отношение к истории с того дня, как ты начала?',
+      'Что помогает тебе садиться за текст, даже когда день был непростым?'
+    ];
+
+    const HUNDRED_PRAISES = [
+      'Вирочка, ты удивительно смелая, потому что создаёшь целый мир с нуля!',
+      'У «{book}» есть живая душа, потому что её пишешь именно ты.',
+      'Каждый день, когда ты открываешь черновик, ты становишься ещё сильнее как автор.',
+      'Твои герои точно обожают тебя за то, что ты даришь им голос и сердце.',
+      'Ты уже далеко впереди всех, кто годами только мечтает написать книгу!',
+      'В твоих строках есть особое сияние — ни у кого больше нет точно такого голоса.',
+      'Ты заслуживаешь самого тёплого чая, мягкого пледа и бурных аплодисментов! 🫧',
+      'Твоё упорство тихое, красивое и невероятно сильное.',
+      'Даже маленькая сцена сегодня — это огромный вклад в большую книгу.',
+      'Выдры в пруду смотрят на тебя с абсолютным восхищением! 🦦✨',
+      'Ты умеешь превращать пустой лист в море, где хочется дышать.',
+      'Каждая твоя глава — как найденная на берегу редкая жемчужина 🐚',
+      'То, как ты бережно ведёшь свою историю, вызывает настоящее уважение.',
+      'Ты не ждёшь идеального момента — ты сама его создаёшь, строчка за строчкой.',
+      'Твой черновик растёт, а вместе с ним растёт твоя авторская магия!',
+      'Ты справляешься лучше, чем тебе кажется в минуты сомнений.',
+      'Посмотри, какой путь ты уже наметила — и ты действительно по нему идёшь!',
+      'Твои слова умеют трогать, удивлять и согревать.',
+      'Ты потрясающе дисциплинированная — даже когда устала, ты помнишь о мечте.',
+      'Мир «{book}» невероятно повезло с таким чутким и талантливым автором.',
+      'Каждая тысяча знаков — это твой личный маленький подвиг.',
+      'Ты имеешь полное право гордиться собой прямо сейчас, без всяких «но»!',
+      'Твоя фантазия — настоящий океан, и ты в нём уверенный капитан 🌊',
+      'Нежные, живые, настоящие — именно такими получаются твои страницы.',
+      'Ты доказываешь себе, что большие мечты абсолютно реальны.',
+      'Сегодняшняя ты делает невероятный подарок будущей себе, держащей готовую книгу.',
+      'В тебе столько тепла и таланта, что их хватит на десятки прекрасных глав.',
+      'Твой ритм — самый правильный, потому что он твой собственный.',
+      'Ты умеешь слышать своих персонажей так тонко, как умеют только настоящие писатели.',
+      'Каждая точка в конце предложения приближает тебя к слову «Конец» — и к триумфу!',
+      'Ты невероятная умница, что не бросаешь историю и возвращаешься к ней снова и снова.',
+      'Твои заметки и сцены складываются в потрясающую мозаику.',
+      'Если бы за творческую смелость давали медали, у тебя уже была бы целая полка 🏆',
+      'Твой текст дышит, переливается и зовёт читать дальше.',
+      'Ты умеешь находить красоту в деталях — и именно это делает книгу незабываемой.',
+      'Горжусь тем, как бережно и настойчиво ты строишь свою вселенную!',
+      'Ты сияешь ярче всех пиксельных звёздочек на этой странице ✦',
+      'Твоя книга обязательно найдёт сердца, которым она будет жизненно нужна.',
+      'Даже в самый обычный вторник ты делаешь необыкновенную вещь — пишешь роман!',
+      'Твой внутренний критик пусть отдохнёт, а вот внутренний автор — просто звезда!',
+      'Ты потрясающе чувствуешь атмосферу — читатель точно провалится в твой мир с головой.',
+      'Любой черновик можно отредактировать, а вот смелость его написать — бесценна, и она у тебя есть.',
+      'Ты такая молодец, что находишь время на своё творчество среди всех дел!',
+      'Каждая новая строчка — это победа над прокрастинацией и сомнениями.',
+      'Твоя история уникальна, и никто на свете не расскажет её так, как ты.',
+      'Ты вдохновляешь просто тем, что продолжаешь идти к своей цели.',
+      'Пусть сегодня клавиатура сама поёт под твоими пальцами! 🪶',
+      'Ты достойна самых нежных слов поддержки каждый-каждый день.',
+      'В твоих руках обычные буквы превращаются в серебряные волны эмоций.',
+      'Ты уже настоящий автор — не «когда-нибудь потом», а прямо здесь и сейчас!',
+      'Твоё терпение и любовь к книге обязательно окупятся сторицей.',
+      'Какой же кайф, что ты решила подарить миру «{book}»!',
+      'Ты умеешь удивлять саму себя — и впереди ещё столько крутых сюжетных поворотов!',
+      'Твоя искренность в тексте чувствуется с первых слов.',
+      'Ты делаешь сложную, большую работу — и делаешь её с грацией.',
+      'Обнимаю тебя всеми лапками всех выдр мира! Ты супер! 🦦💛',
+      'Твоя вера в историю — самый надёжный маяк.',
+      'Каждый абзац сегодня — это твой голос, звучащий всё увереннее.',
+      'Ты не просто пишешь знаки — ты творишь память, которая останется надолго.',
+      'Твои старания не напрасны: каждая минута с текстом делает тебя мастером.',
+      'Ты прекрасна в своём вдохновении и не менее прекрасна в своём спокойном упорстве.',
+      'Даже если муза опаздывает, ты сама открываешь ей дверь — вот это характер!',
+      'Твой прогресс — это результат твоего таланта и твоего выбора каждый день.',
+      'Ты умеешь создавать уют и глубину одновременно — редкий дар.',
+      'Сколько же в тебе идей и красоты! Мир должен это прочитать.',
+      'Ты заслуживаешь гордости за каждую написанную сцену, большую и маленькую.',
+      'С тобой твоим героям точно не страшно идти через любые бури сюжета.',
+      'Твоя настойчивость мягкая, как вода, но она точит любые камни 🌊',
+      'Ты — главная волшебница этого проекта!',
+      'Когда ты пишешь, вокруг становится чуточку больше смысла и красоты.',
+      'Ты уже справилась со стольким — справишься и со следующей главой!',
+      'Твой стиль живой, образный и по-настоящему твой.',
+      'Спасибо тебе за то, что не предаёшь свою творческую мечту 🤍',
+      'Каждая цифра в этом трекере — доказательство твоей невероятной силы.',
+      'Ты можешь гордиться не только результатом, но и самим путём.',
+      'Твоё воображение — настоящее сокровище, береги его!',
+      'Ты умница-разумница, и у тебя впереди потрясающий финал книги.',
+      'Пусть вдохновение обнимает тебя так же крепко, как ты держишься за свою цель.',
+      'Ты делаешь то, на что у большинства не хватает духу. Восхищаюсь!',
+      'Твои диалоги, описания и чувства героев — всё складывается в чудо.',
+      'Даже один шаг вперёд сегодня — это причина улыбнуться себе в зеркало ✨',
+      'Ты невероятно крутая, Вирочка! Серьёзно, просто перечитай это ещё раз!',
+      'Твой черновик становится всё богаче, глубже и объёмнее.',
+      'Ты умеешь слушать себя и своё сердце — это суперсила писателя.',
+      'Каждая глава, которую ты допишешь, будет твоей личной победой.',
+      'Ты заслуживаешь праздника за каждый день, когда выбрала творчество 🎉',
+      'Твоя история расправляет крылья благодаря твоему труду.',
+      'Не сомневайся: то, что ты пишешь, имеет огромную ценность.',
+      'Ты — человек, который действительно пишет свою книгу. Звучит гордо, правда?',
+      'Твоя энергия и любовь к сюжету заряжают каждую строчку.',
+      'Ты справляешься блестяще, даже если сама к себе слишком строга!',
+      'Позволь себе сегодня просто порадоваться тому, какая ты молодец 🐚',
+      'Твои слова находят друг друга и сплетаются в серебряную нить.',
+      'Ты уже проделала важную работу — и с каждым днём будет только интереснее.',
+      'Твой талант — это не случайность, а твой ежедневный выбор и забота.',
+      'Ты можешь всё: и дописать главу, и покорить все 20 авторских листов!',
+      'Серебряные волны шепчут, что ты на самом верном пути 🌊✨',
+      'Ты делаешь этот мир красивее на целую книгу.',
+      'Твоя смелость быть собой на страницах — это чистая магия.',
+      'Я бесконечно верю в тебя и в «{book}»! У тебя всё-всё получится! ♡'
+    ];
+
+    let praiseBag = [];
+    function getNextUniquePraise() {
+      if (praiseBag.length === 0) {
+        praiseBag = HUNDRED_PRAISES.map((_, i) => i);
+        for (let i = praiseBag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [praiseBag[i], praiseBag[j]] = [praiseBag[j], praiseBag[i]];
+        }
+      }
+      const idx = praiseBag.pop();
+      return HUNDRED_PRAISES[idx].replace(/\{book\}/g, state.settings.bookTitle);
+    }
+
+    const PRAISE_EXCEED = [
+      {
+        title: 'Невероятный результат! 🌟',
+        msg: 'Ты не просто выполнила план, а превзошла его на {extra} знаков! Твоя дисциплина и вдохновение просто восхищают. Выдры аплодируют тебе лапками!'
+      },
+      {
+        title: 'Ты сегодня просто огонь! ✨',
+        msg: 'Плюс {extra} знаков сверх дневной цели — это чистая магия! «{book}» расцветает на глазах благодаря тебе. Обязательно порадуй себя чаем или отдыхом!'
+      },
+      {
+        title: 'Сверхцель покорена! 🫧',
+        msg: 'Целых {chars} знаков без пробелов за один день (на {extra} больше плана)! Ты пишешь так смело и уверенно — настоящая гордость!'
+      },
+      {
+        title: 'Браво, автор! 🐚',
+        msg: 'Сегодня ты подарила своей книге {chars} знаков — это на {extra} выше цели! Каждая строчка приближает тот самый момент, когда ты напишешь слово «Конец».'
+      },
+      {
+        title: 'Серебряная волна вдохновения! 🌊',
+        msg: 'Перевыполнение на {extra} знаков! Ты доказываешь себе каждый день, что способна на большее. Твоя история в самых надёжных и талантливых руках!'
+      }
+    ];
+
+    const PRAISE_EXACT = [
+      {
+        title: 'Точно в цель! 🎯',
+        msg: 'Ровно {chars} знаков без пробелов! Идеальный ритм, спокойная уверенность и абсолютная победа сегодняшнего дня. Ты огромная молодец!'
+      },
+      {
+        title: 'Дневная цель выполнена! ✨',
+        msg: 'План на день закрыт на 100%! Именно из таких честных, стабильных дней рождаются великие книги. Отдыхай с чистым сердцем!'
+      }
+    ];
+
+    const COMFORT_LESS = [
+      {
+        title: 'Ты всё равно огромная молодец 🤍',
+        msg: 'Сегодня получилось {chars} знаков — чуть меньше плана, и это абсолютно нормально! Ты открыла черновик, не бросила и сдвинула «{book}» вперёд. Это уже победа.'
+      },
+      {
+        title: 'Маленькие шаги тоже ведут к финалу 🐚',
+        msg: 'Написано {chars} знаков — это на {chars} знаков больше, чем ноль! Даже морю нужно время на отлив, чтобы снова поднялась большая волна. Побереги себя сегодня.'
+      },
+      {
+        title: 'Не ругай себя — ты старалась 🫧',
+        msg: 'Творчество — не конвейер, а живое дыхание. Сегодняшние {chars} знаков станут прочным мостиком к завтрашнему вдохновению. Выдра тихонько обнимает тебя!'
+      },
+      {
+        title: 'Главное — ты остаёшься в истории 🌿',
+        msg: 'Пусть сегодня вышло {chars} знаков, но ниточка сюжета не прервалась. Иногда отдых и спокойный темп дают книге больше, чем гонка. Завтра будет новый светлый день!'
+      },
+      {
+        title: 'Тёплое спасибо за твои строки 💛',
+        msg: 'Эти {chars} знаков уже навсегда в твоём черновике, их никто не отнимет. Ты делаешь большое дело, и у тебя впереди достаточно времени. Горжусь тобой!'
+      }
+    ];
+
+    let fwAnimId = null;
+    let fwParticles = [];
+    let fwSpawnTimer = 0;
+
+    function startFireworks() {
+      const canvas = document.getElementById('fireworks-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      fwParticles = [];
+      fwSpawnTimer = 0;
+
+      const palette = ['#f6d365', '#fda085', '#a1c4fd', '#9be15d', '#f093fb', '#fff3b0', '#84fab0', '#ff9a9e'];
+
+      function burst(x, y) {
+        const count = 42 + Math.floor(Math.random() * 24);
+        const baseColor = palette[Math.floor(Math.random() * palette.length)];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = 2.2 + Math.random() * 5.2;
+          fwParticles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.015,
+            size: 3 + Math.random() * 3.5,
+            color: Math.random() > 0.3 ? baseColor : palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      burst(canvas.width * 0.25, canvas.height * 0.30);
+      burst(canvas.width * 0.75, canvas.height * 0.28);
+      burst(canvas.width * 0.50, canvas.height * 0.20);
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        fwSpawnTimer++;
+        if (fwSpawnTimer % 28 === 0) {
+          burst(
+            canvas.width * (0.15 + Math.random() * 0.7),
+            canvas.height * (0.12 + Math.random() * 0.45)
+          );
+        }
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const p = fwParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.065;
+          p.vx *= 0.985;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            fwParticles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        }
+        ctx.globalAlpha = 1;
+        fwAnimId = requestAnimationFrame(loop);
+      }
+      if (fwAnimId) cancelAnimationFrame(fwAnimId);
+      fwAnimId = requestAnimationFrame(loop);
+    }
+
+    function stopFireworks() {
+      if (fwAnimId) {
+        cancelAnimationFrame(fwAnimId);
+        fwAnimId = null;
+      }
+      const canvas = document.getElementById('fireworks-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    let pendingAfterFireworks = null;
+
+    function showFireworksAchievementModal(newAchList, afterCloseCb = null) {
+      pendingAfterFireworks = afterCloseCb;
+      const modal = document.getElementById('fireworks-modal');
+      const titleEl = document.getElementById('fw-title');
+      const listEl = document.getElementById('fw-badges-list');
+      const praiseEl = document.getElementById('fw-praise');
+
+      titleEl.textContent = newAchList.length === 1
+        ? `Достижение «${newAchList[0].title}»!`
+        : `Открыто сразу ${newAchList.length} достижений!`;
+
+      listEl.innerHTML = newAchList.map(a => `
+        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-[#f5ebd4]/80 border border-[#d6a95b]/45">
+          <div class="w-9 h-9 rounded-lg bg-white/80 flex items-center justify-center text-[18px] shrink-0">🏆</div>
+          <div class="min-w-0">
+            <div class="text-[13.5px] font-extrabold text-[#383430] leading-tight">${escapeHtml(a.title)}</div>
+            <div class="text-[11.5px] text-[#6d6760]">${escapeHtml(a.desc)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      praiseEl.textContent = getNextUniquePraise();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      startFireworks();
+    }
+
+    function closeFireworksModal() {
+      const modal = document.getElementById('fireworks-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      stopFireworks();
+      if (typeof pendingAfterFireworks === 'function') {
+        const cb = pendingAfterFireworks;
+        pendingAfterFireworks = null;
+        cb();
+      }
+    }
+
+    function checkAndCelebrateNewAchievements(afterCloseCb = null) {
+      const stats = getStats();
+      const all = getAchievementsData(stats);
+      const known = new Set(state.meta.unlockedIds || []);
+      const newlyUnlocked = all.filter(a => a.unlocked && !known.has(a.id));
+      if (newlyUnlocked.length > 0) {
+        newlyUnlocked.forEach(a => known.add(a.id));
+        state.meta.unlockedIds = Array.from(known);
+        saveState();
+        showFireworksAchievementModal(newlyUnlocked, afterCloseCb);
+      }
+      return newlyUnlocked;
+    }
+
+    function showMotivationPopup({ mode, tag, icon, title, message, unlocked = [] }) {
+      const modal = document.getElementById('motivation-modal');
+      const iconWrap = document.getElementById('mot-icon-wrap');
+      const tagEl = document.getElementById('mot-tag');
+      const titleEl = document.getElementById('mot-title');
+      const msgEl = document.getElementById('mot-message');
+      const unlockedBox = document.getElementById('mot-unlocked-box');
+      const unlockedList = document.getElementById('mot-unlocked-list');
+
+      if (mode === 'comfort') {
+        iconWrap.className = 'w-16 h-16 mx-auto rounded-2xl bg-[#e6eef2] flex items-center justify-center text-[32px] shadow-inner mb-3.5';
+        tagEl.className = 'inline-block px-3 py-0.5 rounded-full text-[11.5px] font-extrabold uppercase tracking-wider bg-[#e6eef2] text-[#4c6675] mb-2';
+      } else {
+        iconWrap.className = 'w-16 h-16 mx-auto rounded-2xl bg-[#f5ebd4] flex items-center justify-center text-[32px] shadow-inner mb-3.5';
+        tagEl.className = 'inline-block px-3 py-0.5 rounded-full text-[11.5px] font-extrabold uppercase tracking-wider bg-[#e3ebe4] text-[#4b6950] mb-2';
+      }
+
+      iconWrap.textContent = icon || '✨';
+      tagEl.textContent = tag || 'Похвала дня';
+      titleEl.textContent = title || 'Ты просто молодец!';
+      msgEl.textContent = message || getNextUniquePraise();
+
+      if (unlocked && unlocked.length > 0) {
+        unlockedBox.classList.remove('hidden');
+        unlockedList.innerHTML = unlocked.map(a => `<div>✦ ${escapeHtml(a.title)}</div>`).join('');
+      } else {
+        unlockedBox.classList.add('hidden');
+        unlockedList.innerHTML = '';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMotivationModal() {
+      const modal = document.getElementById('motivation-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (window._offerReflectionNext) {
+        window._offerReflectionNext = false;
+        setTimeout(() => openReflectionModal(), 250);
+      }
+    }
+
+    function triggerProgressFeedback(chars) {
+      if (chars <= 0) return;
+      const { dailyGoal, bookTitle } = state.settings;
+      const fill = str => str
+        .replace(/\{book\}/g, bookTitle)
+        .replace(/\{chars\}/g, fmtNum(chars))
+        .replace(/\{extra\}/g, fmtNum(Math.max(0, chars - dailyGoal)));
+
+      const openProgressModal = () => {
+        if (chars > dailyGoal) {
+          const pick = PRAISE_EXCEED[Math.floor(Math.random() * PRAISE_EXCEED.length)];
+          showMotivationPopup({
+            mode: 'praise',
+            tag: `Перевыполнение +${fmtNum(chars - dailyGoal)} зн.`,
+            icon: '🎉',
+            title: fill(pick.title),
+            message: fill(pick.msg)
+          });
+        } else if (chars === dailyGoal) {
+          const pick = PRAISE_EXACT[Math.floor(Math.random() * PRAISE_EXACT.length)];
+          showMotivationPopup({
+            mode: 'praise',
+            tag: 'План выполнен на 100%',
+            icon: '🌟',
+            title: fill(pick.title),
+            message: fill(pick.msg)
+          });
+        } else {
+          const pick = COMFORT_LESS[Math.floor(Math.random() * COMFORT_LESS.length)];
+          showMotivationPopup({
+            mode: 'comfort',
+            tag: 'Тёплая поддержка',
+            icon: '🫧',
+            title: fill(pick.title),
+            message: fill(pick.msg)
+          });
+        }
+      };
+
+      const shouldAskReflection = state.entries && Object.keys(state.entries).length > 0 &&
+        (state.reflections.length === 0 || Object.keys(state.entries).length % 2 === 0);
+
+      const newlyUnlocked = checkAndCelebrateNewAchievements(() => {
+        openProgressModal();
+      });
+      if (newlyUnlocked.length === 0) {
+        openProgressModal();
+      }
+      if (shouldAskReflection) {
+        window._offerReflectionNext = true;
+      }
+    }
+
+    // =========================================================================
+    // 3. STATE, LOCALSTORAGE & PRIVATE GITHUB GIST CLOUD SYNC
+    // =========================================================================
+    const STORAGE_KEY = 'chernovik_rastet_echo_v1';
+    const SYNC_CONFIG_KEY = 'virochka_gh_sync_config_v1';
+    const GIST_FILENAME = 'virochka_book_tracker_data.json';
+    const CHARS_PER_AL = 40000;
+
+    const DEFAULT_STATE = {
+      settings: {
+        bookTitle: 'Эхо серебряных волн',
+        dailyGoal: 4500,
+        minAL: 16,
+        maxAL: 20,
+        startDate: '2026-12-28',
+        endDate: '2027-06-28'
+      },
+      entries: {},
+      reflections: [],
+      meta: {
+        praiseClicks: 0,
+        exportsCount: 0,
+        statsVisits: 0,
+        customSpritesLoaded: false,
+        unlockedIds: [],
+        updatedAt: 0
+      }
+    };
+
+    let state = loadState();
+    let syncConfig = loadSyncConfig(); // { token: '', gistId: '', lastSync: '' }
+    let syncTimer = null;
+    let isSyncing = false;
+
+    let quickMode = 'add';
+    let activeTab = 'home';
+    let achFilter = 'all';
+    let modalEditingDate = null;
+
+    function getTodayStr() {
+      return formatDateISO(new Date());
+    }
+
+    function formatDateISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseISO(str) {
+      const [y, m, d] = str.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    const initDate = parseISO(getTodayStr());
+    let calYear = initDate.getFullYear();
+    let calMonth = initDate.getMonth();
+
+    function normalizeState(parsed) {
+      return {
+        settings: { ...DEFAULT_STATE.settings, ...(parsed?.settings || {}) },
+        entries: parsed?.entries || {},
+        reflections: Array.isArray(parsed?.reflections) ? parsed.reflections : [],
+        meta: { ...DEFAULT_STATE.meta, ...(parsed?.meta || {}) }
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return normalizeState(JSON.parse(raw));
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState(skipCloud = false) {
+      try {
+        if (!skipCloud) {
+          state.meta.updatedAt = Date.now();
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (!skipCloud && syncConfig.token) {
+          scheduleCloudPush();
+        }
+      } catch (e) {
+        console.error('Ошибка сохранения в localStorage:', e);
+      }
+    }
+
+    function loadSyncConfig() {
+      try {
+        const raw = localStorage.getItem(SYNC_CONFIG_KEY);
+        if (!raw) return { token: '', gistId: '', lastSync: '' };
+        const parsed = JSON.parse(raw);
+        return {
+          token: parsed.token || '',
+          gistId: parsed.gistId || '',
+          lastSync: parsed.lastSync || ''
+        };
+      } catch (e) {
+        return { token: '', gistId: '', lastSync: '' };
+      }
+    }
+
+    function saveSyncConfig() {
+      try {
+        localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+      } catch (e) {
+        console.error('Ошибка сохранения настроек синхронизации:', e);
+      }
+    }
+
+    function updateSyncUI(status = 'idle', msg = '') {
+      const pillDot = document.getElementById('sidebar-sync-dot');
+      const pillLabel = document.getElementById('sidebar-sync-label');
+      const badge = document.getElementById('sync-status-badge');
+      const msgEl = document.getElementById('sync-message');
+      const tokenInput = document.getElementById('sync-token-input');
+      const connectedBox = document.getElementById('sync-actions-connected');
+      const connectBtn = document.getElementById('btn-sync-connect');
+
+      const isConnected = !!syncConfig.token;
+      if (tokenInput && document.activeElement !== tokenInput) {
+        tokenInput.value = syncConfig.token || '';
+      }
+
+      if (connectedBox) {
+        connectedBox.classList.toggle('hidden', !isConnected);
+        connectedBox.classList.toggle('flex', isConnected);
+      }
+      if (connectBtn) {
+        connectBtn.textContent = isConnected ? 'Сохранить ключ' : 'Подключить и синхронизировать';
+      }
+
+      if (!isConnected) {
+        if (pillDot) pillDot.className = 'w-2 h-2 rounded-full bg-[#b5afa8]';
+        if (pillLabel) pillLabel.textContent = 'Локально';
+        if (badge) {
+          badge.className = 'text-[11.5px] font-extrabold px-2.5 py-0.5 rounded-full bg-black/5 text-[#6e6861]';
+          badge.textContent = 'Не подключено';
+        }
+      } else if (status === 'syncing') {
+        if (pillDot) pillDot.className = 'w-2 h-2 rounded-full bg-[#d6a95b] animate-pulse';
+        if (pillLabel) pillLabel.textContent = 'Синхронизация...';
+        if (badge) {
+          badge.className = 'text-[11.5px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#f5ebd4] text-[#8a6523]';
+          badge.textContent = 'Синхронизация...';
+        }
+      } else if (status === 'error') {
+        if (pillDot) pillDot.className = 'w-2 h-2 rounded-full bg-[#c95b53]';
+        if (pillLabel) pillLabel.textContent = 'Ошибка облака';
+        if (badge) {
+          badge.className = 'text-[11.5px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#f5e3e1] text-[#9b443d]';
+          badge.textContent = 'Ошибка';
+        }
+      } else {
+        if (pillDot) pillDot.className = 'w-2 h-2 rounded-full bg-[#76917b]';
+        if (pillLabel) pillLabel.textContent = 'В облаке ✓';
+        if (badge) {
+          badge.className = 'text-[11.5px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#e3ebe4] text-[#4b6950]';
+          badge.textContent = syncConfig.lastSync ? `Синхронизировано · ${syncConfig.lastSync}` : 'Подключено ✓';
+        }
+      }
+
+      if (msgEl) {
+        if (msg) {
+          msgEl.textContent = msg;
+          msgEl.classList.remove('hidden');
+          msgEl.className = status === 'error'
+            ? 'text-[12.5px] font-semibold text-[#9b443d] mt-2.5'
+            : 'text-[12.5px] font-semibold text-[#56735b] mt-2.5';
+        } else {
+          msgEl.classList.add('hidden');
+        }
+      }
+    }
+
+    function ghHeaders(token) {
+      return {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+    }
+
+    function hasAnyUserData(st) {
+      return Object.keys(st.entries || {}).length > 0 || (st.reflections || []).length > 0;
+    }
+
+    async function findExistingTrackerGist(token) {
+      const res = await fetch(`https://api.github.com/gists?per_page=100&_=${Date.now()}`, {
+        headers: ghHeaders(token),
+        cache: 'no-store'
+      });
+      if (res.status === 401) throw new Error('Неверный ключ GitHub. Проверь, что он скопирован целиком.');
+      if (!res.ok) throw new Error(`GitHub ответил ошибкой (${res.status}). Проверь право «gist» у ключа.`);
+      const gists = await res.json();
+      const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+      return found ? found.id : null;
+    }
+
+    async function createTrackerGist(token) {
+      const res = await fetch('https://api.github.com/gists', {
+        method: 'POST',
+        headers: ghHeaders(token),
+        body: JSON.stringify({
+          description: 'вирочка пишет книжку — приватный прогресс трекера',
+          public: false,
+          files: {
+            [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) }
+          }
+        })
+      });
+      if (res.status === 401) throw new Error('Неверный ключ GitHub.');
+      if (!res.ok) throw new Error(`Не удалось создать облачное хранилище (${res.status}). Убедись, что стоит галочка «gist».`);
+      const created = await res.json();
+      return created.id;
+    }
+
+    async function fetchGistData(token, gistId) {
+      const res = await fetch(`https://api.github.com/gists/${gistId}?_=${Date.now()}`, {
+        headers: ghHeaders(token),
+        cache: 'no-store'
+      });
+      if (res.status === 404) return null;
+      if (res.status === 401) throw new Error('Неверный ключ GitHub.');
+      if (!res.ok) throw new Error(`Ошибка загрузки из облака (${res.status}).`);
+      const gist = await res.json();
+      const file = gist.files && gist.files[GIST_FILENAME];
+      if (!file || !file.content) return null;
+      return normalizeState(JSON.parse(file.content));
+    }
+
+    async function pushGistData(token, gistId) {
+      const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+        method: 'PATCH',
+        headers: ghHeaders(token),
+        body: JSON.stringify({
+          files: {
+            [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) }
+          }
+        })
+      });
+      if (!res.ok) throw new Error(`Не удалось сохранить в облако (${res.status}).`);
+    }
+
+    function getCurrentTimeHM() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    async function syncWithCloud({ interactive = false, pushOnly = false } = {}) {
+      if (!syncConfig.token || isSyncing) return;
+      isSyncing = true;
+      updateSyncUI('syncing', interactive ? 'Соединяюсь с твоим приватным облаком GitHub...' : '');
+
+      try {
+        const token = syncConfig.token.trim();
+
+        // 1. Find or verify Gist ID
+        if (!syncConfig.gistId) {
+          syncConfig.gistId = await findExistingTrackerGist(token);
+        }
+
+        // 2. If no Gist exists yet, create a Secret Gist with current state
+        if (!syncConfig.gistId) {
+          state.meta.updatedAt = state.meta.updatedAt || Date.now();
+          syncConfig.gistId = await createTrackerGist(token);
+          syncConfig.lastSync = getCurrentTimeHM();
+          saveSyncConfig();
+          saveState(true);
+          updateSyncUI('ok', interactive ? 'Готово! Приватное облако создано и данные сохранены ✓' : '');
+          isSyncing = false;
+          return;
+        }
+
+        if (pushOnly) {
+          await pushGistData(token, syncConfig.gistId);
+          syncConfig.lastSync = getCurrentTimeHM();
+          saveSyncConfig();
+          updateSyncUI('ok', interactive ? 'Данные отправлены в облако ✓' : '');
+          isSyncing = false;
+          return;
+        }
+
+        // 3. Pull cloud data and compare timestamps smartly
+        const cloudState = await fetchGistData(token, syncConfig.gistId);
+        if (!cloudState) {
+          // Gist was deleted externally -> recreate
+          syncConfig.gistId = await createTrackerGist(token);
+        } else {
+          const localTime = state.meta?.updatedAt || 0;
+          const cloudTime = cloudState.meta?.updatedAt || 0;
+          const localHasData = hasAnyUserData(state);
+          const cloudHasData = hasAnyUserData(cloudState);
+
+          if ((!localHasData && cloudHasData) || (cloudTime > localTime)) {
+            state = cloudState;
+            saveState(true);
+            renderAll();
+          } else if (localTime > cloudTime || (localHasData && !cloudHasData)) {
+            await pushGistData(token, syncConfig.gistId);
+          }
+        }
+
+        syncConfig.lastSync = getCurrentTimeHM();
+        saveSyncConfig();
+        updateSyncUI('ok', interactive ? 'Всё синхронизировано! Прогресс актуален ✓' : '');
+      } catch (err) {
+        console.error('Cloud sync error:', err);
+        updateSyncUI('error', err.message || 'Не удалось связаться с GitHub. Проверь интернет.');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function scheduleCloudPush() {
+      if (!syncConfig.token) return;
+      if (syncTimer) clearTimeout(syncTimer);
+      updateSyncUI('syncing');
+      syncTimer = setTimeout(() => {
+        syncWithCloud({ interactive: false, pushOnly: true });
+      }, 1200);
+    }
+
+    // =========================================================================
+    // 4. FORMATTING & STATISTICS ENGINE
+    // =========================================================================
+    const MONTHS_RU = [
+      'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+      'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+    ];
+    const MONTHS_RU_GEN = [
+      'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+      'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+    ];
+
+    function fmtNum(n) {
+      return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function pluralRu(n, one, few, many) {
+      const abs = Math.abs(n) % 100;
+      const n1 = abs % 10;
+      if (abs > 10 && abs < 20) return many;
+      if (n1 > 1 && n1 < 5) return few;
+      if (n1 === 1) return one;
+      return many;
+    }
+
+    function formatDateRuShort(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    function formatDateRuLong(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-').map(Number);
+      return `${d} ${MONTHS_RU_GEN[m - 1]} ${y}`;
+    }
+
+    function getCountdown(endDateStr) {
+      const today = parseISO(getTodayStr());
+      const end = parseISO(endDateStr);
+      if (end <= today) {
+        return { primary: 'Финал наступил!', secondary: 'Пора праздновать 🎉' };
+      }
+      let months = (end.getFullYear() - today.getFullYear()) * 12 + (end.getMonth() - today.getMonth());
+      let temp = new Date(today.getFullYear(), today.getMonth() + months, today.getDate());
+      if (temp > end) {
+        months -= 1;
+        temp = new Date(today.getFullYear(), today.getMonth() + months, today.getDate());
+      }
+      const days = Math.max(0, Math.round((end - temp) / 86400000));
+      if (months <= 0) {
+        return {
+          primary: `${days} ${pluralRu(days, 'день', 'дня', 'дней')}`,
+          secondary: 'до финала книги'
+        };
+      }
+      return {
+        primary: `${months} ${pluralRu(months, 'месяц', 'месяца', 'месяцев')}`,
+        secondary: `и ${days} ${pluralRu(days, 'день', 'дня', 'дней')}`
+      };
+    }
+
+    function getStats() {
+      const todayStr = getTodayStr();
+      const todayDate = parseISO(todayStr);
+      const { dailyGoal, minAL, maxAL } = state.settings;
+      const entries = state.entries || {};
+      const dates = Object.keys(entries).filter(d => (entries[d]?.chars || 0) > 0).sort();
+
+      let totalChars = 0;
+      let bestDayChars = 0;
+      let goalMetDays = 0;
+      let superGoalDays = 0;
+      let notedDays = 0;
+      let weekendDays = 0;
+
+      Object.keys(entries).forEach(d => {
+        const e = entries[d];
+        const c = e?.chars || 0;
+        if (e?.note && e.note.trim().length > 0) notedDays++;
+        if (c > 0) {
+          totalChars += c;
+          if (c > bestDayChars) bestDayChars = c;
+          if (c >= dailyGoal) goalMetDays++;
+          if (c > dailyGoal) superGoalDays++;
+          const dow = parseISO(d).getDay();
+          if (dow === 0 || dow === 6) weekendDays++;
+        }
+      });
+
+      let bestStreak = 0;
+      let curStreak = 0;
+      let prevTime = null;
+      dates.forEach(d => {
+        const t = parseISO(d).getTime();
+        if (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) {
+          curStreak++;
+        } else {
+          curStreak = 1;
+        }
+        if (curStreak > bestStreak) bestStreak = curStreak;
+        prevTime = t;
+      });
+
+      const dayOfWeek = (todayDate.getDay() + 6) % 7;
+      const weekStart = new Date(todayDate);
+      weekStart.setDate(todayDate.getDate() - dayOfWeek);
+
+      let weekChars = 0;
+      let weekDaysWithText = 0;
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(weekStart);
+        d.setDate(weekStart.getDate() + i);
+        const iso = formatDateISO(d);
+        const c = entries[iso]?.chars || 0;
+        if (c > 0) {
+          weekChars += c;
+          weekDaysWithText++;
+        }
+      }
+
+      const weekAvg = weekDaysWithText > 0 ? Math.round(weekChars / weekDaysWithText) : 0;
+      const todayChars = entries[todayStr]?.chars || 0;
+      const totalDays = dates.length;
+      const avgPace = totalDays > 0 ? Math.round(totalChars / totalDays) : 0;
+      const minChars = minAL * CHARS_PER_AL;
+      const maxChars = maxAL * CHARS_PER_AL;
+      const totalAL = totalChars / CHARS_PER_AL;
+
+      return {
+        todayStr,
+        todayChars,
+        weekChars,
+        weekAvg,
+        weekDaysWithText,
+        totalChars,
+        totalAL,
+        totalDays,
+        bestStreak,
+        bestDayChars,
+        avgPace,
+        goalMetDays,
+        superGoalDays,
+        hasSuperGoal: superGoalDays > 0,
+        notedDays,
+        weekendDays,
+        minChars,
+        maxChars
+      };
+    }
+
+    // =========================================================================
+    // 4B. 60 DIVERSE & INTERACTIVE ACHIEVEMENTS DEFINITION
+    // =========================================================================
+    function getAchievementsData(stats) {
+      const { dailyGoal, minAL, maxAL } = state.settings;
+      const pct = (cur, target) => Math.min(100, Math.round((cur / Math.max(1, target)) * 100));
+      const refCount = (state.reflections || []).length;
+      const praiseClicks = state.meta?.praiseClicks || 0;
+      const exportsCount = state.meta?.exportsCount || 0;
+      const longReflections = (state.reflections || []).filter(r => (r.text || '').trim().length >= 80).length;
+      const distinctMoods = new Set((state.reflections || []).map(r => r.mood)).size;
+
+      return [
+        { id: 'first_step',   cat: 'Старт',   icon: 'otter', title: 'Первая строчка',       desc: 'Сделать самую первую запись в трекере',           unlocked: stats.totalDays >= 1,        cur: stats.totalDays,    target: 1 },
+        { id: 'chars_500',    cat: 'Объём',   icon: 'fish',  title: 'Разминка пера',        desc: 'Написать первые 500 знаков без пробелов',         unlocked: stats.totalChars >= 500,     cur: stats.totalChars,   target: 500 },
+        { id: 'chars_1k',     cat: 'Объём',   icon: 'fish',  title: 'Первая тысяча',        desc: 'Написать 1 000 знаков без пробелов',              unlocked: stats.totalChars >= 1000,    cur: stats.totalChars,   target: 1000 },
+        { id: 'chars_5k',     cat: 'Объём',   icon: 'fish2', title: 'Пять тысяч искр',      desc: 'Набрать 5 000 знаков без пробелов',               unlocked: stats.totalChars >= 5000,    cur: stats.totalChars,   target: 5000 },
+        { id: 'chars_10k',    cat: 'Объём',   icon: 'fish',  title: 'Первые 10 000',        desc: 'Набрать 10 000 знаков — отличный разгон!',        unlocked: stats.totalChars >= 10000,   cur: stats.totalChars,   target: 10000 },
+        { id: 'chars_25k',    cat: 'Объём',   icon: 'fish2', title: 'Шёпот прибоя',         desc: 'Преодолеть рубеж 25 000 знаков',                  unlocked: stats.totalChars >= 25000,   cur: stats.totalChars,   target: 25000 },
+        { id: 'chars_50k',    cat: 'Объём',   icon: 'otter', title: 'Полсотни тысяч',       desc: 'Достичь 50 000 знаков в черновике',               unlocked: stats.totalChars >= 50000,   cur: stats.totalChars,   target: 50000 },
+        { id: 'chars_100k',   cat: 'Объём',   icon: 'fish',  title: 'Стотысячная волна',    desc: 'Написать 100 000 знаков без пробелов',            unlocked: stats.totalChars >= 100000,  cur: stats.totalChars,   target: 100000 },
+        { id: 'chars_250k',   cat: 'Объём',   icon: 'fish2', title: 'Четверть миллиона',    desc: 'Достичь 250 000 знаков — мощнейший объём!',       unlocked: stats.totalChars >= 250000,  cur: stats.totalChars,   target: 250000 },
+        { id: 'chars_500k',   cat: 'Объём',   icon: 'otter', title: 'Полмиллиона знаков',   desc: 'Невероятные 500 000 знаков без пробелов!',        unlocked: stats.totalChars >= 500000,  cur: stats.totalChars,   target: 500000 },
+
+        { id: 'al_1',         cat: 'Листы',   icon: 'otter', title: '1 авторский лист',     desc: 'Достичь 40 000 знаков (1 а. л.)',                 unlocked: stats.totalChars >= 40000,   cur: stats.totalChars,   target: 40000 },
+        { id: 'al_2',         cat: 'Листы',   icon: 'fish',  title: '2 авторских листа',    desc: 'Достичь 80 000 знаков (2 а. л.)',                 unlocked: stats.totalChars >= 80000,   cur: stats.totalChars,   target: 80000 },
+        { id: 'al_3',         cat: 'Листы',   icon: 'fish2', title: 'Глубокая вода (3 а.л.)',desc: 'Написать 3 авторских листа (120 000 знаков)',    unlocked: stats.totalChars >= 120000,  cur: stats.totalChars,   target: 120000 },
+        { id: 'al_4',         cat: 'Листы',   icon: 'otter', title: 'Четверть пути (4 а.л.)',desc: 'Достичь 4 а. л. (160 000 знаков)',               unlocked: stats.totalChars >= 160000,  cur: stats.totalChars,   target: 160000 },
+        { id: 'al_5',         cat: 'Листы',   icon: 'fish2', title: 'Пять жемчужин',        desc: 'Написать 5 авторских листов (200 000 знаков)',    unlocked: stats.totalChars >= 200000,  cur: stats.totalChars,   target: 200000 },
+        { id: 'al_6',         cat: 'Листы',   icon: 'fish',  title: '6 авторских листов',   desc: 'Достичь 240 000 знаков без пробелов',             unlocked: stats.totalChars >= 240000,  cur: stats.totalChars,   target: 240000 },
+        { id: 'al_8',         cat: 'Листы',   icon: 'otter', title: 'Экватор (8 а. л.)',    desc: 'Половина минимума — 320 000 знаков!',             unlocked: stats.totalChars >= 320000,  cur: stats.totalChars,   target: 320000 },
+        { id: 'al_10',        cat: 'Листы',   icon: 'fish2', title: 'Десятка листов!',      desc: 'Целых 10 а. л. (400 000 знаков)',                 unlocked: stats.totalChars >= 400000,  cur: stats.totalChars,   target: 400000 },
+        { id: 'al_12',        cat: 'Листы',   icon: 'fish',  title: 'Серебряная волна',     desc: 'Достичь 12 а. л. (480 000 знаков)',               unlocked: stats.totalChars >= 480000,  cur: stats.totalChars,   target: 480000 },
+        { id: 'al_14',        cat: 'Листы',   icon: 'otter', title: 'Почти у берега',       desc: 'Достичь 14 а. л. (560 000 знаков)',               unlocked: stats.totalChars >= 560000,  cur: stats.totalChars,   target: 560000 },
+        { id: 'al_15',        cat: 'Листы',   icon: 'fish2', title: 'Последний рывок',      desc: 'Достичь 15 а. л. (600 000 знаков)',               unlocked: stats.totalChars >= 600000,  cur: stats.totalChars,   target: 600000 },
+        { id: 'al_min',       cat: 'Финал',   icon: 'otter', title: `Цель ${minAL} а. л.!`, desc: `Достичь ${fmtNum(stats.minChars)} знаков`,        unlocked: stats.totalChars >= stats.minChars, cur: stats.totalChars, target: stats.minChars },
+        { id: 'al_18',        cat: 'Финал',   icon: 'fish',  title: 'Золотой запас (18 а.л.)',desc: 'Написать 18 авторских листов (720 000 зн.)',    unlocked: stats.totalChars >= 720000,  cur: stats.totalChars,   target: 720000 },
+        { id: 'al_max',       cat: 'Финал',   icon: 'fish2', title: `Легенда ${maxAL} а. л.`,desc: `Достичь максимума ${fmtNum(stats.maxChars)} зн.`,unlocked: stats.totalChars >= stats.maxChars, cur: stats.totalChars, target: stats.maxChars },
+
+        { id: 'streak_2',     cat: 'Ритм',    icon: 'otter', title: 'Два дня подряд',       desc: 'Писать 2 дня без перерыва',                       unlocked: stats.bestStreak >= 2,       cur: stats.bestStreak,   target: 2 },
+        { id: 'streak_3',     cat: 'Ритм',    icon: 'otter', title: 'Три дня подряд',       desc: 'Писать 3 дня без перерыва',                       unlocked: stats.bestStreak >= 3,       cur: stats.bestStreak,   target: 3 },
+        { id: 'streak_5',     cat: 'Ритм',    icon: 'fish',  title: 'Рабочая пятидневка',   desc: '5 дней с текстом подряд',                         unlocked: stats.bestStreak >= 5,       cur: stats.bestStreak,   target: 5 },
+        { id: 'streak_7',     cat: 'Ритм',    icon: 'otter', title: 'Неделя в ритме',       desc: '7 дней с текстом подряд',                         unlocked: stats.bestStreak >= 7,       cur: stats.bestStreak,   target: 7 },
+        { id: 'streak_10',    cat: 'Ритм',    icon: 'fish2', title: 'Десять дней волны',    desc: '10 дней с текстом подряд',                        unlocked: stats.bestStreak >= 10,      cur: stats.bestStreak,   target: 10 },
+        { id: 'streak_14',    cat: 'Ритм',    icon: 'fish',  title: 'Две недели потока',    desc: '14 дней с текстом подряд',                        unlocked: stats.bestStreak >= 14,      cur: stats.bestStreak,   target: 14 },
+        { id: 'streak_21',    cat: 'Ритм',    icon: 'otter', title: 'Привычка автора',      desc: '21 день подряд с черновиком!',                    unlocked: stats.bestStreak >= 21,      cur: stats.bestStreak,   target: 21 },
+        { id: 'streak_30',    cat: 'Ритм',    icon: 'otter', title: 'Месяц вдохновения',    desc: '30 дней подряд без пропусков!',                   unlocked: stats.bestStreak >= 30,      cur: stats.bestStreak,   target: 30 },
+        { id: 'streak_45',    cat: 'Ритм',    icon: 'fish2', title: 'Неудержимый прилив',   desc: '45 дней подряд с текстом',                        unlocked: stats.bestStreak >= 45,      cur: stats.bestStreak,   target: 45 },
+        { id: 'streak_60',    cat: 'Ритм',    icon: 'otter', title: 'Два месяца в потоке',  desc: '60 дней подряд — просто космос!',                 unlocked: stats.bestStreak >= 60,      cur: stats.bestStreak,   target: 60 },
+
+        { id: 'days_5',       cat: 'Дни',     icon: 'fish',  title: 'Пять встреч с книгой', desc: 'Всего 5 дней с записями',                         unlocked: stats.totalDays >= 5,        cur: stats.totalDays,    target: 5 },
+        { id: 'days_10',      cat: 'Дни',     icon: 'fish2', title: 'Десятка дней',         desc: 'Всего 10 дней с записями',                        unlocked: stats.totalDays >= 10,       cur: stats.totalDays,    target: 10 },
+        { id: 'days_20',      cat: 'Дни',     icon: 'otter', title: 'Двадцать страниц жизни',desc: 'Всего 20 дней с текстом',                        unlocked: stats.totalDays >= 20,       cur: stats.totalDays,    target: 20 },
+        { id: 'days_30',      cat: 'Дни',     icon: 'fish',  title: 'Тридцать встреч',      desc: 'Всего 30 дней с текстом',                         unlocked: stats.totalDays >= 30,       cur: stats.totalDays,    target: 30 },
+        { id: 'days_60',      cat: 'Дни',     icon: 'otter', title: 'Хранительница бухты',  desc: 'Всего 60 дней с текстом',                         unlocked: stats.totalDays >= 60,       cur: stats.totalDays,    target: 60 },
+        { id: 'days_100',     cat: 'Дни',     icon: 'fish2', title: 'Сотня творческих дней',desc: 'Всего 100 дней с черновиком!',                    unlocked: stats.totalDays >= 100,      cur: stats.totalDays,    target: 100 },
+        { id: 'days_150',     cat: 'Дни',     icon: 'otter', title: 'Повелительница волн',  desc: 'Всего 150 дней с текстом!',                       unlocked: stats.totalDays >= 150,      cur: stats.totalDays,    target: 150 },
+
+        { id: 'goal_1',       cat: 'Рекорд',  icon: 'otter', title: 'План выполнен!',       desc: `Достичь дневной цели (${fmtNum(dailyGoal)} зн.)`, unlocked: stats.goalMetDays >= 1,      cur: stats.goalMetDays,  target: 1 },
+        { id: 'goal_5',       cat: 'Рекорд',  icon: 'fish',  title: 'Пять идеальных дней',  desc: 'Выполнить дневную цель 5 раз',                    unlocked: stats.goalMetDays >= 5,      cur: stats.goalMetDays,  target: 5 },
+        { id: 'goal_15',      cat: 'Рекорд',  icon: 'otter', title: 'Пятнадцать побед',     desc: 'Выполнить дневную цель 15 раз',                   unlocked: stats.goalMetDays >= 15,     cur: stats.goalMetDays,  target: 15 },
+        { id: 'goal_30',      cat: 'Рекорд',  icon: 'fish2', title: 'Тридцать вершин',      desc: 'Выполнить дневную цель 30 раз',                   unlocked: stats.goalMetDays >= 30,     cur: stats.goalMetDays,  target: 30 },
+        { id: 'super_1',      cat: 'Рекорд',  icon: 'fish2', title: 'Сверхцель',            desc: `Написать больше ${fmtNum(dailyGoal)} зн. за день`,unlocked: stats.hasSuperGoal,          cur: stats.superGoalDays,target: 1 },
+        { id: 'super_5',      cat: 'Рекорд',  icon: 'fish2', title: 'Мастер перевыполнения',desc: 'Превзойти дневную цель 5 раз',                    unlocked: stats.superGoalDays >= 5,    cur: stats.superGoalDays,target: 5 },
+        { id: 'day_6k',       cat: 'Рекорд',  icon: 'fish',  title: 'Мощный рывок',         desc: 'Написать 6 000+ знаков за один день',             unlocked: stats.bestDayChars >= 6000,  cur: stats.bestDayChars, target: 6000 },
+        { id: 'day_8k',       cat: 'Рекорд',  icon: 'otter', title: 'Шторм вдохновения',    desc: 'Написать 8 000+ знаков за один день',             unlocked: stats.bestDayChars >= 8000,  cur: stats.bestDayChars, target: 8000 },
+        { id: 'day_10k',      cat: 'Рекорд',  icon: 'otter', title: 'Десятитысячник!',      desc: 'Написать 10 000+ знаков за один день',            unlocked: stats.bestDayChars >= 10000, cur: stats.bestDayChars, target: 10000 },
+
+        { id: 'ref_1',        cat: 'Чувства', icon: 'otter', title: 'Честный голос',        desc: 'Записать своё первое впечатление о книге',        unlocked: refCount >= 1,               cur: refCount,           target: 1 },
+        { id: 'ref_3',        cat: 'Чувства', icon: 'fish',  title: 'Три откровения',       desc: 'Сохранить 3 впечатления в дневнике чувств',       unlocked: refCount >= 3,               cur: refCount,           target: 3 },
+        { id: 'ref_5',        cat: 'Чувства', icon: 'otter', title: 'Хранительница эмоций', desc: 'Описать свои чувства о книге 5 раз',              unlocked: refCount >= 5,               cur: refCount,           target: 5 },
+        { id: 'ref_10',       cat: 'Чувства', icon: 'fish2', title: 'Глубокий дневник',     desc: 'Сохранить 10 записей о своих впечатлениях',       unlocked: refCount >= 10,              cur: refCount,           target: 10 },
+        { id: 'ref_long',     cat: 'Чувства', icon: 'otter', title: 'От всего сердца',      desc: 'Написать развёрнутое впечатление (80+ знаков)',   unlocked: longReflections >= 1,        cur: longReflections,    target: 1 },
+        { id: 'ref_moods',    cat: 'Чувства', icon: 'fish',  title: 'Палитра состояний',    desc: 'Отметить 3 разных настроения во впечатлениях',    unlocked: distinctMoods >= 3,          cur: distinctMoods,      target: 3 },
+        { id: 'praise_5',     cat: 'Уют',     icon: 'otter', title: 'Забота о себе',        desc: 'Попросить похвалу 5 раз — ты её заслужила!',      unlocked: praiseClicks >= 5,           cur: praiseClicks,       target: 5 },
+        { id: 'notes_5',      cat: 'Уют',     icon: 'otter', title: 'Летописец сцен',       desc: 'Оставить заметки к 5 дням написания',             unlocked: stats.notedDays >= 5,        cur: stats.notedDays,    target: 5 },
+        { id: 'weekend_4',    cat: 'Уют',     icon: 'fish',  title: 'Выходные с выдрой',    desc: 'Писать в субботу или воскресенье 4 раза',         unlocked: stats.weekendDays >= 4,      cur: stats.weekendDays,  target: 4 },
+        { id: 'backup_1',     cat: 'Уют',     icon: 'fish2', title: 'Сейф для жемчужин',    desc: 'Скачать резервную копию прогресса (JSON)',        unlocked: exportsCount >= 1,           cur: exportsCount,       target: 1 }
+      ].map(a => ({ ...a, progressPct: pct(a.cur, a.target) }));
+    }
+
+    // =========================================================================
+    // 5. RENDERING UI
+    // =========================================================================
+    function renderAll() {
+      const stats = getStats();
+      const { bookTitle, dailyGoal, minAL, maxAL, startDate, endDate } = state.settings;
+
+      document.getElementById('sidebar-book-title').textContent = bookTitle;
+      const daySeed = Math.floor(parseISO(stats.todayStr).getTime() / 86400000);
+      const bannerPick = DAILY_BANNERS[Math.abs(daySeed) % DAILY_BANNERS.length];
+      document.getElementById('daily-praise-title').textContent = bannerPick.title;
+      document.getElementById('daily-praise-text').innerHTML = bannerPick.text.replace('{book}', `<span class="font-semibold text-[#47423d]">${escapeHtml(bookTitle)}</span>`);
+
+      document.getElementById('stat-week-chars').textContent = fmtNum(stats.weekChars);
+      document.getElementById('stat-week-avg').textContent = fmtNum(stats.weekAvg);
+      document.getElementById('stat-week-days').textContent = `${stats.weekDaysWithText} / 7`;
+      document.getElementById('label-daily-goal').textContent = fmtNum(dailyGoal);
+
+      const pctToday = Math.min(100, Math.round((stats.todayChars / dailyGoal) * 100));
+      document.getElementById('today-progress-bar').style.width = `${pctToday}%`;
+
+      const badge = document.getElementById('today-status-badge');
+      if (stats.todayChars > dailyGoal) {
+        badge.innerHTML = `<span class="w-5 h-5 rounded-full bg-[#76917b] text-white inline-flex items-center justify-center text-[11px]">✓</span> <span class="text-[#56735b]">Перевыполнено! 🎉</span>`;
+      } else if (stats.todayChars === dailyGoal) {
+        badge.innerHTML = `<span class="w-5 h-5 rounded-full bg-[#76917b] text-white inline-flex items-center justify-center text-[11px]">✓</span> <span class="text-[#56735b]">Цель выполнена!</span>`;
+      } else if (stats.todayChars > 0) {
+        const left = dailyGoal - stats.todayChars;
+        badge.innerHTML = `<span class="text-[#66605a]">Написано ${fmtNum(stats.todayChars)} · осталось ${fmtNum(left)}</span>`;
+      } else {
+        badge.innerHTML = `<span class="text-[#8a837b]">Сегодня ещё нет записей</span>`;
+      }
+
+      const toastTitle = document.getElementById('toast-title');
+      const toastDesc = document.getElementById('toast-desc');
+      if (stats.todayChars > dailyGoal) {
+        toastTitle.textContent = 'Отличный результат!';
+        toastDesc.textContent = `Ты превзошла дневную цель на ${fmtNum(stats.todayChars - dailyGoal)} знаков.`;
+      } else if (stats.todayChars === dailyGoal) {
+        toastTitle.textContent = 'Дневная цель достигнута!';
+        toastDesc.textContent = `Ровно ${fmtNum(dailyGoal)} знаков без пробелов — прекрасный темп.`;
+      } else if (stats.todayChars > 0) {
+        toastTitle.textContent = 'Черновик уже растёт!';
+        toastDesc.textContent = `Сегодня записано ${fmtNum(stats.todayChars)} знаков. До цели осталось ${fmtNum(dailyGoal - stats.todayChars)}.`;
+      } else {
+        toastTitle.textContent = 'Готова к новым строкам?';
+        toastDesc.textContent = `Внеси первые знаки за сегодня — цель ${fmtNum(dailyGoal)} знаков без пробелов.`;
+      }
+
+      const cd = getCountdown(endDate);
+      document.getElementById('countdown-primary').textContent = cd.primary;
+      document.getElementById('countdown-secondary').textContent = cd.secondary;
+      document.getElementById('period-label').textContent = `${formatDateRuShort(startDate)} — ${formatDateRuShort(endDate)}`;
+
+      document.getElementById('overall-goal-chars').textContent = `${fmtNum(stats.minChars)} – ${fmtNum(stats.maxChars)} знаков`;
+      document.getElementById('overall-goal-al').textContent = `(${minAL}–${maxAL} а. л. без пробелов)`;
+
+      const pctMax = Math.min(100, (stats.totalChars / stats.maxChars) * 100);
+      const pctMin = Math.min(100, (stats.totalChars / stats.minChars) * 100);
+      document.getElementById('overall-bar-max').style.width = `${pctMax.toFixed(1)}%`;
+      document.getElementById('marker-min-al').style.left = `${Math.min(100, (minAL / maxAL) * 100)}%`;
+      document.getElementById('pct-min-al').textContent = `${Math.round(pctMin)}% от ${minAL} а. л.`;
+      document.getElementById('pct-max-al').textContent = `${Math.round(pctMax)}% от ${maxAL} а. л.`;
+
+      document.getElementById('total-chars-label').textContent = `${fmtNum(stats.totalChars)} знаков`;
+      document.getElementById('total-al-label').textContent = `(${stats.totalAL.toFixed(2)} а. л.)`;
+
+      renderAchievements(stats);
+      renderReflections();
+      renderCalendar('home-cal-grid', 'home-cal-month-label', false);
+      renderCalendar('ext-cal-grid', 'ext-cal-month-label', true);
+      renderRecentEntries();
+      renderStatsTab(stats);
+      syncSettingsForm();
+    }
+
+    function renderReflections() {
+      const list = state.reflections || [];
+      document.getElementById('nav-ref-count').textContent = list.length;
+      const container = document.getElementById('reflections-list');
+      if (!container) return;
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 rounded-2xl bg-white/50 border border-dashed border-black/10 text-center">
+            <div class="text-[28px] mb-2">💭</div>
+            <div class="text-[15px] font-bold text-[#3b3733] mb-1">Здесь будут жить твои впечатления</div>
+            <p class="text-[13px] text-[#767069] max-w-[340px] mx-auto">
+              Нажми «+ Записать впечатление», чтобы сохранить свои мысли и эмоции о книге с точной датой. За 5 впечатлений тебя ждёт особое достижение с фейерверком!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = [...list].reverse().map(r => `
+        <div class="p-4 rounded-2xl bg-white/75 border border-black/6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11.5px] font-extrabold bg-[#e3ebe4] text-[#4b6950]">${escapeHtml(r.mood || 'Вдохновение ✨')}</span>
+              <span class="text-[12px] font-bold text-[#8a837b]">${formatDateRuLong(r.dateISO)}${r.timeStr ? ' · ' + r.timeStr : ''}</span>
+            </div>
+            <button type="button" onclick="deleteReflection('${r.id}')" class="text-[12px] font-bold text-[#a68c89] hover:text-[#9b443d] cursor-pointer" title="Удалить запись">Удалить</button>
+          </div>
+          ${r.prompt ? `<div class="text-[12px] italic text-[#767069] mb-1.5">«${escapeHtml(r.prompt)}»</div>` : ''}
+          <div class="text-[14px] text-[#383430] leading-relaxed whitespace-pre-wrap">${escapeHtml(r.text)}</div>
+        </div>
+      `).join('');
+    }
+
+    window.deleteReflection = function (id) {
+      state.reflections = (state.reflections || []).filter(r => r.id !== id);
+      saveState();
+      renderAll();
+    };
+
+    function renderAchievements(stats) {
+      const all = getAchievementsData(stats);
+      const unlockedList = all.filter(a => a.unlocked);
+      const totalCount = all.length;
+      const unlockedCount = unlockedList.length;
+
+      const navBadge = document.getElementById('nav-ach-count');
+      if (navBadge) navBadge.textContent = `${unlockedCount}/${totalCount}`;
+      const sideBadge = document.getElementById('sidebar-ach-badge');
+      if (sideBadge) sideBadge.textContent = `${unlockedCount} / ${totalCount}`;
+      const subEl = document.getElementById('ach-summary-subtitle');
+      if (subEl) subEl.textContent = `Открыто ${unlockedCount} из ${totalCount} — каждая строка приближает новую награду!`;
+      const barEl = document.getElementById('ach-overall-bar');
+      if (barEl) barEl.style.width = `${Math.round((unlockedCount / totalCount) * 100)}%`;
+
+      const sideContainer = document.getElementById('achievements-list');
+      if (sideContainer) {
+        const preview = [
+          ...unlockedList.slice(-2).reverse(),
+          ...all.filter(a => !a.unlocked).sort((a, b) => b.progressPct - a.progressPct)
+        ].slice(0, 3);
+
+        sideContainer.innerHTML = preview.map(a => `
+          <div class="flex items-center gap-2.5 p-2 rounded-xl ${a.unlocked ? 'bg-white/70 border border-[#d6a95b]/35' : 'bg-black/[0.03] opacity-75'}">
+            <canvas class="pixel-art shrink-0 rounded-lg" data-ach-icon="${a.icon}" width="42" height="42" style="width: 42px; height: 42px;"></canvas>
+            <div class="min-w-0 flex-1">
+              <div class="text-[13px] font-bold text-[#383430] truncate">${escapeHtml(a.title)}</div>
+              <div class="text-[11px] text-[#767069] leading-tight">${escapeHtml(a.desc)}</div>
+            </div>
+            ${a.unlocked ? '<span class="text-[#76917b] font-bold text-[14px]">✓</span>' : `<span class="text-[10.5px] font-bold text-[#8a837b]">${a.progressPct}%</span>`}
+          </div>
+        `).join('');
+      }
+
+      const grid = document.getElementById('all-achievements-grid');
+      if (grid) {
+        const filtered = all.filter(a => {
+          if (achFilter === 'unlocked') return a.unlocked;
+          if (achFilter === 'locked') return !a.unlocked;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="sm:col-span-2 p-6 text-center text-[13.5px] text-[#767069]">В этой категории пока пусто — всё ещё впереди! ✨</div>`;
+        } else {
+          grid.innerHTML = filtered.map(a => `
+            <div class="p-3.5 rounded-2xl border transition flex items-start gap-3 ${a.unlocked ? 'bg-white/85 border-[#d6a95b]/45 shadow-sm' : 'bg-white/40 border-black/6 opacity-80'}">
+              <canvas class="pixel-art shrink-0 rounded-xl ${a.unlocked ? '' : 'grayscale opacity-70'}" data-ach-icon="${a.icon}" width="42" height="42" style="width: 42px; height: 42px;"></canvas>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[10.5px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${a.unlocked ? 'bg-[#f5ebd4] text-[#8a6523]' : 'bg-black/5 text-[#767069]'}">${escapeHtml(a.cat)}</span>
+                  <span class="text-[11.5px] font-extrabold ${a.unlocked ? 'text-[#76917b]' : 'text-[#8a837b]'}">${a.unlocked ? 'Открыто ✓' : `${a.progressPct}%`}</span>
+                </div>
+                <div class="text-[14px] font-bold text-[#383430] mt-1 leading-snug">${escapeHtml(a.title)}</div>
+                <div class="text-[12px] text-[#767069] leading-snug mt-0.5">${escapeHtml(a.desc)}</div>
+                <div class="w-full h-1.5 bg-[#e2ddd6] rounded-full overflow-hidden mt-2">
+                  <div class="h-full rounded-full ${a.unlocked ? 'bg-[#76917b]' : 'bg-[#b5afa8]'}" style="width: ${a.progressPct}%"></div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      document.querySelectorAll('canvas[data-ach-icon]').forEach(c => {
+        drawAchievementIcon(c, c.dataset.achIcon);
+      });
+    }
+
+    function renderCalendar(gridId, labelId, extended) {
+      const grid = document.getElementById(gridId);
+      const label = document.getElementById(labelId);
+      if (!grid || !label) return;
+
+      label.textContent = `${MONTHS_RU[calMonth]} ${calYear}`;
+      const firstDay = new Date(calYear, calMonth, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+      const { dailyGoal } = state.settings;
+
+      let html = '';
+      for (let i = 0; i < startOffset; i++) {
+        html += `<div class="h-10 sm:h-11"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const entry = state.entries[iso];
+        const chars = entry?.chars || 0;
+        const isToday = iso === todayStr;
+        const metGoal = chars >= dailyGoal;
+        const hasText = chars > 0;
+
+        let cellCls = 'bg-white/45 text-[#47423d]';
+        if (metGoal) cellCls = 'bg-[#dbe7dd] text-[#334d37] font-extrabold';
+        else if (hasText) cellCls = 'bg-[#f4e9d3] text-[#6d501e] font-bold';
+
+        const ringCls = isToday ? 'ring-2 ring-[#76917b]' : '';
+
+        html += `
+          <button
+            type="button"
+            onclick="openDayModal('${iso}')"
+            class="cal-day ${cellCls} ${ringCls} rounded-xl ${extended ? 'py-2 px-1 min-h-[54px]' : 'h-10 sm:h-11'} flex flex-col items-center justify-center cursor-pointer border border-black/5 relative"
+            title="${formatDateRuLong(iso)}${chars > 0 ? ': ' + fmtNum(chars) + ' зн.' : ''}"
+          >
+            <div class="flex items-center gap-1 text-[13.5px] leading-none">
+              <span>${day}</span>
+              ${metGoal ? '<span class="w-4 h-4 rounded-full bg-[#76917b] text-white text-[10px] inline-flex items-center justify-center">✓</span>' : ''}
+            </div>
+            ${extended && hasText ? `<span class="text-[10.5px] mt-1 font-bold opacity-85">${fmtNum(chars)}</span>` : ''}
+            ${!extended && hasText && !metGoal ? '<span class="w-1.5 h-1.5 rounded-full bg-[#d6a95b] mt-0.5"></span>' : ''}
+          </button>
+        `;
+      }
+
+      grid.innerHTML = html;
+    }
+
+    function renderRecentEntries() {
+      const container = document.getElementById('recent-entries-list');
+      if (!container) return;
+      const keys = Object.keys(state.entries)
+        .filter(d => (state.entries[d]?.chars || 0) > 0 || (state.entries[d]?.note || '').trim())
+        .sort()
+        .reverse()
+        .slice(0, 15);
+
+      if (keys.length === 0) {
+        container.innerHTML = `<div class="text-[13px] text-[#8a837b] py-3 text-center">Пока нет записей — кликни по любой дате в календаре!</div>`;
+        return;
+      }
+
+      container.innerHTML = keys.map(iso => {
+        const e = state.entries[iso];
+        const met = (e.chars || 0) >= state.settings.dailyGoal;
+        return `
+          <div onclick="openDayModal('${iso}')" class="p-3 rounded-xl bg-white/70 hover:bg-white border border-black/6 flex items-center justify-between gap-3 cursor-pointer transition">
+            <div class="min-w-0">
+              <div class="text-[13.5px] font-bold text-[#383430]">${formatDateRuLong(iso)}</div>
+              ${e.note ? `<div class="text-[12px] text-[#767069] truncate">${escapeHtml(e.note)}</div>` : ''}
+            </div>
+            <div class="shrink-0 text-right">
+              <div class="text-[14px] font-extrabold ${met ? 'text-[#56735b]' : 'text-[#383430]'}">${fmtNum(e.chars)} зн. ${met ? '✓' : ''}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStatsTab(stats) {
+      document.getElementById('stats-best-streak').textContent = `${stats.bestStreak} дн.`;
+      document.getElementById('stats-best-day').textContent = fmtNum(stats.bestDayChars);
+      document.getElementById('stats-avg-pace').textContent = `${fmtNum(stats.avgPace)} / дн`;
+      document.getElementById('stats-total-days').textContent = stats.totalDays;
+      document.getElementById('chart-goal-label').textContent = fmtNum(state.settings.dailyGoal);
+
+      const forecastEl = document.getElementById('forecast-text');
+      if (stats.avgPace > 0) {
+        const remMin = Math.max(0, stats.minChars - stats.totalChars);
+        const daysLeft = Math.ceil(remMin / stats.avgPace);
+        forecastEl.textContent = remMin === 0
+          ? 'Минимальная цель (16 а. л.) уже достигнута! 🎉'
+          : `При текущем темпе до 16 а. л. осталось ~${daysLeft} ${pluralRu(daysLeft, 'день', 'дня', 'дней')} с текстом`;
+      } else {
+        forecastEl.textContent = 'Добавь первые записи, чтобы увидеть прогноз темпа';
+      }
+
+      const dailyWrap = document.getElementById('daily-chart-container');
+      const today = parseISO(getTodayStr());
+      const days14 = [];
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const iso = formatDateISO(d);
+        days14.push({
+          label: `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`,
+          chars: state.entries[iso]?.chars || 0
+        });
+      }
+
+      const maxVal = Math.max(state.settings.dailyGoal * 1.2, ...days14.map(x => x.chars), 1000);
+      const W = 560, H = 170, padL = 10, padR = 10, padT = 16, padB = 28;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const goalY = padT + plotH - (state.settings.dailyGoal / maxVal) * plotH;
+      const barStep = plotW / days14.length;
+      const barW = Math.max(14, barStep - 10);
+
+      let barsSvg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[440px]">`;
+      barsSvg += `<line x1="${padL}" y1="${goalY}" x2="${W - padR}" y2="${goalY}" stroke="#76917b" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7" />`;
+      days14.forEach((d, idx) => {
+        const bh = Math.max(2, (d.chars / maxVal) * plotH);
+        const x = padL + idx * barStep + (barStep - barW) / 2;
+        const y = padT + plotH - bh;
+        const fill = d.chars >= state.settings.dailyGoal ? '#76917b' : (d.chars > 0 ? '#d6a95b' : '#e2ddd6');
+        barsSvg += `<rect x="${x}" y="${y}" width="${barW}" height="${bh}" rx="5" fill="${fill}"><title>${d.label}: ${fmtNum(d.chars)} зн.</title></rect>`;
+        if (idx % 2 === 0 || idx === days14.length - 1) {
+          barsSvg += `<text x="${x + barW / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#767069" font-weight="700">${d.label}</text>`;
+        }
+      });
+      barsSvg += `</svg>`;
+      dailyWrap.innerHTML = barsSvg;
+
+      const cumWrap = document.getElementById('cumulative-chart-container');
+      const sortedDates = Object.keys(state.entries).filter(d => (state.entries[d]?.chars || 0) > 0).sort();
+      if (sortedDates.length === 0) {
+        cumWrap.innerHTML = `<div class="text-[13px] text-[#8a837b] py-6 text-center">График накопительного прогресса появится после первой записи 🌊</div>`;
+      } else {
+        let sum = 0;
+        const pts = sortedDates.map(d => {
+          sum += state.entries[d].chars;
+          return { date: d, total: sum };
+        });
+        const maxCum = Math.max(stats.minChars * 0.1, sum * 1.15, 10000);
+        const cW = 560, cH = 150, cPad = 20;
+        const coords = pts.map((p, i) => {
+          const x = pts.length === 1 ? cW / 2 : cPad + (i / (pts.length - 1)) * (cW - cPad * 2);
+          const y = cH - cPad - (p.total / maxCum) * (cH - cPad * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        });
+        const firstX = pts.length === 1 ? cW / 2 : cPad;
+        const lastX = pts.length === 1 ? cW / 2 : cW - cPad;
+        const areaPath = `M ${firstX},${cH - cPad} L ${coords.join(' L ')} L ${lastX},${cH - cPad} Z`;
+        cumWrap.innerHTML = `
+          <svg viewBox="0 0 ${cW} ${cH}" class="w-full h-auto min-w-[440px]">
+            <path d="${areaPath}" fill="rgba(118, 145, 123, 0.22)" />
+            <polyline points="${coords.join(' ')}" fill="none" stroke="#76917b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            ${pts.map((p, i) => {
+              const [cx, cy] = coords[i].split(',');
+              return `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#76917b" stroke="#f8f4ef" stroke-width="1.5"><title>${formatDateRuShort(p.date)}: ${fmtNum(p.total)} зн.</title></circle>`;
+            }).join('')}
+          </svg>
+        `;
+      }
+    }
+
+    function syncSettingsForm() {
+      const s = state.settings;
+      document.getElementById('set-book-title').value = s.bookTitle;
+      document.getElementById('set-daily-goal').value = s.dailyGoal;
+      document.getElementById('set-min-al').value = s.minAL;
+      document.getElementById('set-max-al').value = s.maxAL;
+      document.getElementById('set-start-date').value = s.startDate;
+      document.getElementById('set-end-date').value = s.endDate;
+    }
+
+    window.openDayModal = function (dateStr) {
+      modalEditingDate = dateStr;
+      const entry = state.entries[dateStr] || { chars: 0, note: '' };
+      document.getElementById('modal-date-title').textContent = formatDateRuLong(dateStr);
+      document.getElementById('modal-chars-input').value = entry.chars || '';
+      document.getElementById('modal-note-input').value = entry.note || '';
+      const modal = document.getElementById('day-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('modal-chars-input').focus(), 50);
+    };
+
+    let currentReflectionPrompt = REFLECTION_PROMPTS[0];
+    let currentReflectionMood = 'Вдохновение ✨';
+
+    function pickReflectionPrompt() {
+      const idx = Math.floor(Math.random() * REFLECTION_PROMPTS.length);
+      currentReflectionPrompt = REFLECTION_PROMPTS[idx].replace(/\{book\}/g, state.settings.bookTitle);
+      document.getElementById('ref-prompt-title').textContent = currentReflectionPrompt;
+    }
+
+    function openReflectionModal() {
+      pickReflectionPrompt();
+      document.getElementById('ref-text-input').value = '';
+      const modal = document.getElementById('reflection-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => document.getElementById('ref-text-input').focus(), 60);
+    }
+
+    function closeReflectionModal() {
+      const modal = document.getElementById('reflection-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function closeDayModal() {
+      const modal = document.getElementById('day-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalEditingDate = null;
+    }
+
+    document.getElementById('modal-close-btn').addEventListener('click', closeDayModal);
+    document.getElementById('modal-cancel-btn').addEventListener('click', closeDayModal);
+    document.getElementById('day-modal').addEventListener('click', e => {
+      if (e.target.id === 'day-modal') closeDayModal();
+    });
+
+    document.getElementById('modal-day-form').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!modalEditingDate) return;
+      const chars = parseInt(document.getElementById('modal-chars-input').value, 10) || 0;
+      const note = document.getElementById('modal-note-input').value.trim();
+
+      if (chars <= 0 && !note) {
+        delete state.entries[modalEditingDate];
+      } else {
+        state.entries[modalEditingDate] = { chars: Math.max(0, chars), note };
+      }
+      saveState();
+      renderAll();
+      closeDayModal();
+      if (chars > 0) triggerProgressFeedback(chars);
+    });
+
+    document.getElementById('modal-delete-btn').addEventListener('click', () => {
+      if (!modalEditingDate) return;
+      delete state.entries[modalEditingDate];
+      saveState();
+      renderAll();
+      closeDayModal();
+    });
+
+    // Settings Form
+    document.getElementById('settings-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const minAL = Math.max(1, parseInt(document.getElementById('set-min-al').value, 10) || 16);
+      const maxAL = Math.max(minAL, parseInt(document.getElementById('set-max-al').value, 10) || 20);
+      state.settings = {
+        bookTitle: document.getElementById('set-book-title').value.trim() || 'Эхо серебряных волн',
+        dailyGoal: Math.max(100, parseInt(document.getElementById('set-daily-goal').value, 10) || 4500),
+        minAL,
+        maxAL,
+        startDate: document.getElementById('set-start-date').value || '2026-12-28',
+        endDate: document.getElementById('set-end-date').value || '2027-06-28'
+      };
+      saveState();
+      renderAll();
+      const msg = document.getElementById('settings-saved-msg');
+      msg.style.opacity = '1';
+      setTimeout(() => { msg.style.opacity = '0'; }, 2000);
+    });
+
+    // Cloud Sync Event Listeners
+    document.getElementById('sidebar-sync-pill').addEventListener('click', () => {
+      switchTab('settings');
+      setTimeout(() => document.getElementById('sync-token-input').focus(), 80);
+    });
+
+    document.getElementById('btn-toggle-token').addEventListener('click', () => {
+      const inp = document.getElementById('sync-token-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('btn-sync-connect').addEventListener('click', () => {
+      const token = document.getElementById('sync-token-input').value.trim();
+      if (!token) {
+        updateSyncUI('error', 'Сначала вставь свой ключ GitHub (начинается с ghp_...).');
+        return;
+      }
+      if (syncConfig.token !== token) {
+        syncConfig.gistId = '';
+      }
+      syncConfig.token = token;
+      saveSyncConfig();
+      syncWithCloud({ interactive: true, pushOnly: false });
+    });
+
+    document.getElementById('btn-sync-now').addEventListener('click', () => {
+      syncWithCloud({ interactive: true, pushOnly: false });
+    });
+
+    document.getElementById('btn-sync-disconnect').addEventListener('click', () => {
+      syncConfig = { token: '', gistId: '', lastSync: '' };
+      saveSyncConfig();
+      document.getElementById('sync-token-input').value = '';
+      updateSyncUI('idle', 'Облако отключено на этом устройстве. Локальные данные остались на месте.');
+    });
+
+    // Export JSON
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      state.meta.exportsCount = (state.meta.exportsCount || 0) + 1;
+      saveState();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `chernovik_rastet_backup_${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      renderAll();
+      checkAndCelebrateNewAchievements();
+    });
+
+    // Import JSON
+    document.getElementById('input-import-json').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && typeof parsed === 'object' && parsed.entries) {
+            state = normalizeState(parsed);
+            saveState();
+            renderAll();
+          }
+        } catch (err) {
+          console.error('Некорректный JSON файл:', err);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Clear Data Modal
+    const confirmModal = document.getElementById('confirm-modal');
+    document.getElementById('btn-demo-data').addEventListener('click', () => {
+      state.entries = {
+        '2026-12-28': { chars: 4820, note: 'Глава 1: Пробуждение у серебряной бухты' },
+        '2026-12-29': { chars: 5150, note: 'Глава 1: Встреча на причале' }
+      };
+      calYear = 2026;
+      calMonth = 11;
+      saveState();
+      renderAll();
+    });
+    document.getElementById('btn-clear-data').addEventListener('click', () => {
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+    });
+    document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    });
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      renderAll();
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    });
+
+    // =========================================================================
+    // 6. INTERACTIONS & EVENT LISTENERS
+    // =========================================================================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== `tab-${activeTab}`);
+        p.classList.toggle('flex', p.id === `tab-${activeTab}`);
+      });
+      if (tabName === 'stats') {
+        state.meta.statsVisits = (state.meta.statsVisits || 0) + 1;
+        saveState();
+      }
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btn-open-all-ach').addEventListener('click', () => switchTab('achievements'));
+
+    document.querySelectorAll('.ach-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        achFilter = btn.dataset.achFilter;
+        document.querySelectorAll('.ach-filter-btn').forEach(b => {
+          const isAct = b.dataset.achFilter === achFilter;
+          b.classList.toggle('bg-white', isAct);
+          b.classList.toggle('text-[#383430]', isAct);
+          b.classList.toggle('shadow-sm', isAct);
+          b.classList.toggle('text-[#6e6861]', !isAct);
+        });
+        renderAchievements(getStats());
+      });
+    });
+
+    const btnModeAdd = document.getElementById('mode-add');
+    const btnModeReplace = document.getElementById('mode-replace');
+    function updateQuickModeUI() {
+      const isAdd = quickMode === 'add';
+      btnModeAdd.className = isAdd
+        ? 'px-2.5 py-1.5 rounded-[10px] bg-white text-[#383430] shadow-sm transition cursor-pointer'
+        : 'px-2.5 py-1.5 rounded-[10px] text-[#6e6861] transition cursor-pointer';
+      btnModeReplace.className = !isAdd
+        ? 'px-2.5 py-1.5 rounded-[10px] bg-white text-[#383430] shadow-sm transition cursor-pointer'
+        : 'px-2.5 py-1.5 rounded-[10px] text-[#6e6861] transition cursor-pointer';
+    }
+    btnModeAdd.addEventListener('click', () => { quickMode = 'add'; updateQuickModeUI(); });
+    btnModeReplace.addEventListener('click', () => { quickMode = 'replace'; updateQuickModeUI(); });
+
+    document.getElementById('quick-entry-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const inputChars = parseInt(document.getElementById('quick-chars-input').value, 10);
+      if (isNaN(inputChars) || inputChars < 0) return;
+      const note = document.getElementById('quick-note-input').value.trim();
+      const todayStr = getTodayStr();
+      const prev = state.entries[todayStr] || { chars: 0, note: '' };
+      const nextChars = quickMode === 'add' ? prev.chars + inputChars : inputChars;
+      const nextNote = note || prev.note;
+
+      state.entries[todayStr] = { chars: nextChars, note: nextNote };
+      document.getElementById('quick-chars-input').value = '';
+      document.getElementById('quick-note-input').value = '';
+      saveState();
+      renderAll();
+      if (nextChars > 0) triggerProgressFeedback(nextChars);
+    });
+
+    document.getElementById('btn-banner-quick').addEventListener('click', () => {
+      const inp = document.getElementById('quick-chars-input');
+      inp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      inp.focus();
+    });
+
+    document.getElementById('btn-praise-me').addEventListener('click', () => {
+      state.meta.praiseClicks = (state.meta.praiseClicks || 0) + 1;
+      saveState();
+      renderAll();
+      const newlyUnlocked = checkAndCelebrateNewAchievements(() => {
+        showMotivationPopup({
+          mode: 'praise',
+          tag: 'Похвала для Вирочки ✨',
+          icon: '🦦',
+          title: 'Ты просто чудо!',
+          message: getNextUniquePraise()
+        });
+      });
+      if (newlyUnlocked.length === 0) {
+        showMotivationPopup({
+          mode: 'praise',
+          tag: 'Похвала для Вирочки ✨',
+          icon: '🦦',
+          title: 'Ты просто чудо!',
+          message: getNextUniquePraise()
+        });
+      }
+    });
+
+    document.getElementById('btn-banner-reflect').addEventListener('click', openReflectionModal);
+    document.getElementById('btn-new-reflection').addEventListener('click', openReflectionModal);
+
+    function shiftMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+      renderCalendar('home-cal-grid', 'home-cal-month-label', false);
+      renderCalendar('ext-cal-grid', 'ext-cal-month-label', true);
+    }
+    document.getElementById('home-cal-prev').addEventListener('click', () => shiftMonth(-1));
+    document.getElementById('home-cal-next').addEventListener('click', () => shiftMonth(1));
+    document.getElementById('ext-cal-prev').addEventListener('click', () => shiftMonth(-1));
+    document.getElementById('ext-cal-next').addEventListener('click', () => shiftMonth(1));
+
+    document.getElementById('close-toast-btn').addEventListener('click', () => {
+      document.getElementById('bottom-toast').classList.add('hidden');
+    });
+
+    document.getElementById('mot-close-btn').addEventListener('click', closeMotivationModal);
+    document.getElementById('mot-more-btn').addEventListener('click', () => {
+      state.meta.praiseClicks = (state.meta.praiseClicks || 0) + 1;
+      saveState();
+      document.getElementById('mot-message').textContent = getNextUniquePraise();
+      checkAndCelebrateNewAchievements();
+    });
+    document.getElementById('motivation-modal').addEventListener('click', e => {
+      if (e.target.id === 'motivation-modal') closeMotivationModal();
+    });
+
+    document.getElementById('fw-close-btn').addEventListener('click', closeFireworksModal);
+    document.getElementById('fireworks-modal').addEventListener('click', e => {
+      if (e.target.id === 'fireworks-modal') closeFireworksModal();
+    });
+
+    document.getElementById('ref-close-btn').addEventListener('click', closeReflectionModal);
+    document.getElementById('ref-skip-btn').addEventListener('click', closeReflectionModal);
+    document.getElementById('ref-new-prompt-btn').addEventListener('click', pickReflectionPrompt);
+    document.getElementById('reflection-modal').addEventListener('click', e => {
+      if (e.target.id === 'reflection-modal') closeReflectionModal();
+    });
+
+    document.querySelectorAll('.ref-mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentReflectionMood = btn.dataset.mood;
+        document.querySelectorAll('.ref-mood-btn').forEach(b => {
+          const active = b.dataset.mood === currentReflectionMood;
+          b.className = active
+            ? 'ref-mood-btn px-2.5 py-1 rounded-full text-[12px] font-bold bg-[#76917b] text-white cursor-pointer transition'
+            : 'ref-mood-btn px-2.5 py-1 rounded-full text-[12px] font-bold bg-white/80 text-[#5c5650] border border-black/10 cursor-pointer transition';
+        });
+      });
+    });
+
+    document.getElementById('reflection-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const text = document.getElementById('ref-text-input').value.trim();
+      if (!text) return;
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      state.reflections.push({
+        id: 'ref_' + Date.now(),
+        dateISO: getTodayStr(),
+        timeStr,
+        prompt: currentReflectionPrompt,
+        mood: currentReflectionMood,
+        text
+      });
+      saveState();
+      renderAll();
+      closeReflectionModal();
+      const unlocked = checkAndCelebrateNewAchievements();
+      if (unlocked.length === 0) {
+        showMotivationPopup({
+          mode: 'praise',
+          tag: 'Впечатление сохранено 💭',
+          icon: '🐚',
+          title: 'Спасибо за искренность!',
+          message: 'Твоя запись появилась во вкладке «Впечатления» с сегодняшней датой. ' + getNextUniquePraise()
+        });
+      }
+    });
+
+    // Initialize App on Load
+    window.addEventListener('load', () => {
+      loadSavedSprites();
+      renderAll();
+      updateSyncUI();
+      startPixelAnimation();
+      if (syncConfig.token) {
+        syncWithCloud({ interactive: false, pushOnly: false });
+      }
+    });
+  </script>
+</body>
+</html>
